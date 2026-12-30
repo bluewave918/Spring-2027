@@ -1,0 +1,3941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root {
+  --wine: #3E0F1F;
+  --wine2: #5C1A2F;
+  --ink: #3E0F1F;
+  --muted: #7A6268;
+  --sage: #5E8C74;
+  --sage-soft: #E2EDE7;
+  --cream: rgba(246, 241, 236, 0.95);
+  --line: #E4D6D9;
+  --danger: #9B2C3C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wine); font-family: Jost, system-ui, -apple-system, sans-serif; color: var(--ink); }
+button, input, select { font: inherit; }
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 22px;
+  padding: 26px;
+  background: radial-gradient(900px 500px at 20% 0%, var(--wine2), transparent 70%), var(--wine);
+}
+.side {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 26px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #F3E8EC;
+  align-self: start;
+  position: sticky;
+  top: 26px;
+}
+.logo { font-family: 'Great Vibes', cursive; font-size: 32px; text-align: center; margin: 4px 0 14px; color: #FFF3F6; }
+.grp { font-size: 11px; letter-spacing: .8px; color: #CFB1BB; margin: 14px 10px 6px; text-transform: uppercase; }
+.nav {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 12px; border: 0;
+  background: transparent; color: #F3E8EC; font-size: 14px; text-align: left; cursor: pointer;
+}
+.nav:hover { background: rgba(255,255,255,0.1); }
+.nav.on { background: #EAF1EC; color: var(--wine); font-weight: 600; }
+.ic { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; flex: none; opacity: .9; }
+
+.main { min-width: 0; display: flex; flex-direction: column; gap: 18px; color: #FFF3F6; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+h1 { font-family: 'Great Vibes', cursive; font-size: 64px; margin: 0; font-weight: 400; line-height: 1; }
+.date { font-size: 15px; opacity: .9; padding-bottom: 8px; }
+
+.glass {
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 20px 24px;
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(20,4,10,0.3);
+  min-width: 0;
+}
+.glass h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.meta { font-size: 12px; color: var(--muted); font-weight: 400; }
+.empty { color: var(--muted); font-size: 14px; margin: 6px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; flex-wrap: wrap; }
+.row:last-child { border-bottom: 0; }
+.row > span:first-of-type { flex: 1; min-width: 120px; }
+.row .time { width: 70px; flex: none; color: var(--muted); font-size: 13px; }
+.done { text-decoration: line-through; color: var(--muted); }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+
+input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--sage); cursor: pointer; }
+input, select {
+  border: 1px solid #CDBFC3; border-radius: 10px; padding: 8px 10px; background: #FFFDFB; color: var(--ink);
+}
+input.num { width: 70px; }
+.form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.form label { font-size: 14px; display: flex; gap: 8px; align-items: center; }
+
+button {
+  background: var(--ink); color: #FFF3F6; border: 0; border-radius: 12px; padding: 9px 14px;
+  cursor: pointer; font-size: 14px;
+}
+button:hover { background: var(--wine2); }
+button.ghost { background: var(--sage-soft); color: var(--ink); }
+button.ghost:hover { background: #D3E3DA; }
+button.danger { background: var(--danger); }
+button.x {
+  background: transparent; color: var(--muted); padding: 2px 8px; font-size: 18px; line-height: 1;
+}
+button.x:hover { background: #F3E3E7; color: var(--danger); }
+
+.weeknav { display: flex; align-items: center; gap: 8px; color: #FFF3F6; }
+.weekscroll { overflow-x: auto; border-radius: 22px; }
+.weekgrid { display: grid; grid-template-columns: repeat(7, minmax(140px, 1fr)); gap: 10px; min-width: 980px; }
+.day {
+  background: var(--cream); border-radius: 18px; padding: 12px; min-height: 180px;
+  display: flex; flex-direction: column; gap: 8px; color: var(--ink);
+}
+.day.drop-target { outline: 2px dashed var(--sage); }
+.dh { font-size: 13px; font-weight: 600; color: var(--ink); }
+.dh.now { color: var(--sage); }
+.chip {
+  font-size: 12px; border-radius: 10px; padding: 7px 9px; background: #EEE4E8; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: grab;
+}
+.chip.due { background: var(--sage-soft); }
+.chip.done { text-decoration: line-through; opacity: .6; }
+.t-class { background: #E9DCE2; }
+.t-exam { background: #F4C9B5; }
+.t-study { background: #D3E3DA; }
+.t-selfcare { background: #E8D9F0; }
+.t-personal { background: #EFE8D3; }
+.t-chore { background: #E6E0F0; }
+.t-cook { background: #DDE8DF; }
+
+table.habits { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.habits th, table.habits td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+table.habits th:first-child, table.habits td:first-child { text-align: left; }
+.tablewrap { overflow-x: auto; }
+
+.wide { grid-column: 1 / -1; }
+.banner {
+  background: #F6E8EE; color: var(--ink); border-radius: 14px; padding: 12px 16px;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px;
+}
+.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.class-card { padding: 18px; background: #FFFDFB; }
+.class-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.bl { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.bl .t { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink); }
+.bar { height: 7px; background: #EEE4E8; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; border-radius: 999px; }
+.heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 10px 0 2px; }
+.cell { height: 16px; border-radius: 4px; background: #EEE4E8; }
+.cell.on { background: var(--sage); }
+.q { font-size: 21px; font-weight: 600; margin: 8px 0 16px; line-height: 1.35; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice {
+  text-align: left; background: #FFFDFB; color: var(--ink); border: 1px solid #CDBFC3; padding: 12px 14px;
+}
+.choice:hover:not(:disabled) { background: var(--sage-soft); }
+.choice:disabled { cursor: default; }
+.choice.good { background: #D3E3DA; border-color: var(--sage); }
+.choice.bad { background: #F3D6DB; border-color: var(--danger); }
+.explain { margin-top: 14px; padding: 12px 16px; border-left: 4px solid var(--sage); background: var(--sage-soft); border-radius: 8px; font-size: 14px; }
+.explain p { margin: 6px 0 0; }
+.grades { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+button.picked { background: var(--sage); color: #FFF; }
+.prog { margin: 4px 0 12px; gap: 14px; }
+.prog label { font-size: 13px; }
+.glass.alert { border-left: 6px solid var(--danger); }
+.badge {
+  font-size: 11px; font-weight: 600; border-radius: 999px; padding: 3px 9px;
+  background: var(--danger); color: #FFF3F6; white-space: nowrap;
+}
+.badge.soft { background: var(--sage-soft); color: var(--ink); }
+.row.major { font-weight: 600; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; padding: 16px; }
+  .side { position: static; }
+  .grid2 { grid-template-columns: 1fr; }
+  h1 { font-size: 48px; }
+}
+
+/* Heavy week popup */
+.modal-back { position: fixed; inset: 0; background: rgba(62,15,31,.35); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal { max-width: 460px; width: 100%; padding: 20px; background: var(--cream, #F6F1EC); }
+
+/* Dashboard */
+.heatgrid { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; }
+.hcol { display: flex; flex-direction: column; gap: 4px; }
+.hcell { width: 14px; height: 14px; border-radius: 3px; }
+.rchart, .fchart { display: flex; align-items: flex-end; gap: 6px; height: 160px; margin-top: 12px; overflow-x: auto; position: relative; }
+.rbar, .fbar { flex: 1; min-width: 26px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.rfill, .ffill { width: 100%; background: var(--sage, #5E8C74); border-radius: 4px 4px 0 0; }
+.rbar .meta, .fbar small, .rbar small { font-size: 11px; }
+.rchart { --target: 90%; }
+.rchart::after { content: ''; position: absolute; left: 0; right: 0; bottom: var(--target); border-top: 1px dashed var(--wine, #3E0F1F); pointer-events: none; }
+.prog-bar { height: 6px; background: rgba(0,0,0,.08); border-radius: 3px; margin: 4px 0; overflow: hidden; }
+.prog-bar div { height: 100%; background: var(--sage, #5E8C74); }
+.dash-exam, .dash-course { margin-bottom: 14px; }
+
+/* Remote-friendly study: highlighted choice, suggested rating, key hint */
+.choice.sel { outline: 3px solid var(--sage, #5E8C74); outline-offset: 2px; }
+.grades button.suggested { outline: 3px solid var(--sage, #5E8C74); outline-offset: 2px; }
+.keys { margin-top: 4px; }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">Dental Study</div>
+    <nav id="nav"></nav>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script>
+// Storage, schema versioning, backup format. Data lives in this browser's IndexedDB.
+// Loaded before app.js. No dependencies.
+
+const SCHEMA_VERSION = 1;
+const DB_NAME = 'dental-study';
+const STORE = 'kv';
+
+function defaultState() {
+  return {
+    schema: SCHEMA_VERSION,
+    courses: [],        // {id, name, color}
+    lectures: [],       // {id, courseId, name, unit, date}
+    decks: [],          // {id, lectureId, name, tier, cards: [{q, options, answer, why, slide}]}
+    assignments: [],    // {id, courseId, title, due, done}
+    events: [],         // {id, title, date, start, end, type}
+    exams: [],          // {id, courseId, number, date, grade, difficulty, notes, shared}
+    prep: [],           // {id, key, kind: 'first'|'practice'|'review'|'anki', date, courseId, label, status: 'pending'|'accepted'|'rejected', eventId}
+    chores: [],         // {id, name, freq: 'days'|'monthly', every, dayOfMonth, start, log: {date: 'done'|'skipped'|'moved'}, moves: []}
+    meals: [],          // {id, date, meal: 'breakfast'|'lunch'|'dinner'|'snack', name, ingredients: []}
+    habits: [           // {id, name, kind: 'check'|'count', goal, unit}
+      { id: 'h_exercise', name: 'Exercise', kind: 'count', goal: 30, unit: 'min' },
+      { id: 'h_curl', name: 'Curl hair', kind: 'check' },
+      { id: 'h_lashes', name: 'Lashes', kind: 'check' },
+      { id: 'h_bath', name: 'Bath', kind: 'check' },
+      { id: 'h_read', name: 'Read a chapter', kind: 'check' }
+    ],
+    habitLog: {},      // {'YYYY-MM-DD': {habitId: true | number}}
+    cards: {},         // {'deckId:index': {s, d, last, due, reps, lapses}} scheduling state
+    reviewLog: [],     // {date, key, mode, grade, round}
+    settings: {
+      restDaysPerWeek: 2,
+      retention: 0.9,          // target recall on review day (0.80 to 0.97)
+      maxGapUnit: 21,          // longest gap in days for unit (non-cumulative) courses
+      maxGapCumulative: 120,   // longest gap in days for cumulative courses
+      maxGapMaintenance: 105,  // longest gap in days for high-yield cards after their exam is over
+      learningSteps: true,     // new cards: short steps before the schedule takes over
+      dailyLimit: 400,         // total cards per day, new and review together
+      overdueYellow: 200,      // overdue cards that trigger a yellow warning
+      overdueRed: 400,         // overdue cards that trigger a red warning
+      tempLimit: null,         // {amount, until} temporary extra cards a day, from the heavy-week popup
+      heavyPromptDate: null,   // day the heavy-week popup was last answered
+      semesterStart: '2027-01-04', // first day of the semester (Week view: full semester)
+      semesterEnd: '2027-04-16',   // last day of the semester
+      blockStart: '09:00',         // first study block of the day
+      blockMinMinutes: 45,         // least study time on a day with cards
+      blockMaxMinutes: 120,        // most study time on a weekday
+      blockMaxWeekendMinutes: 240, // most study time on a Saturday or Sunday
+      secNew: 45,                  // seconds per first-pass (new) card
+      secReview: 30,               // seconds per review card
+      recovery: false,             // recovery mode: pauses new cards and spreads the overdue backlog
+    },
+    blockPos: {},                  // {blockId: {date, startMin, hidden}} blocks moved or hidden by you
+    timeExtra: {},                 // {date: extra study minutes} from accepted heavy-week plans
+    timeMoved: {},                 // {date: minutes moved off that day} from accepted heavy-week plans
+    timeKeep: [],                  // [date] heavy days you chose to keep as they are
+    filters: [],                   // saved filters: {id, name, courses, lectures, units, tags, yield, tier}
+    backupDirName: null,
+    lastBackup: null
+  };
+}
+
+// Upgrades older saved data to the current schema. Add a step here whenever the structure changes.
+function migrate(saved) {
+  const out = { ...defaultState(), ...saved };
+  out.settings = { ...defaultState().settings, ...(saved.settings || {}) };
+  if (!saved.schema || saved.schema < 1) out.schema = 1;
+  // Future example: if (out.schema < 2) { ...convert fields... ; out.schema = 2; }
+  out.schema = SCHEMA_VERSION;
+  return out;
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function kvGet(key) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const r = db.transaction(STORE).objectStore(STORE).get(key);
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+
+async function kvSet(key, value) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function loadState() {
+  const saved = await kvGet('state');
+  return saved ? migrate(saved) : defaultState();
+}
+
+async function saveState(state) {
+  await kvSet('state', state);
+}
+
+// Backup file format: the full state plus an app marker and export time.
+function backupJSON(state) {
+  return JSON.stringify({ app: 'dental-study', exportedAt: new Date().toISOString(), ...state }, null, 2);
+}
+
+function parseBackup(text) {
+  const data = JSON.parse(text);
+  if (data.app !== 'dental-study') throw new Error('This file is not a Dental Study backup.');
+  const { app, exportedAt, ...state } = data;
+  return migrate(state);
+}
+
+function downloadText(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Auto-backup to a folder you choose. Works in Chrome and Edge.
+async function getBackupDir() {
+  return kvGet('backupDir');
+}
+
+async function chooseBackupDir() {
+  const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+  await kvSet('backupDir', dir);
+  return dir;
+}
+
+// Overwrites one fixed file name in the chosen folder, so files never pile up.
+const BACKUP_FILE = 'dental-study-backup.json';
+const BEFORE_RESTORE_FILE = 'dental-study-before-restore.json';
+
+async function writeBackupToDir(dir, text, name = BACKUP_FILE) {
+  let perm = await dir.queryPermission({ mode: 'readwrite' });
+  if (perm !== 'granted') perm = await dir.requestPermission({ mode: 'readwrite' });
+  if (perm !== 'granted') return false;
+  const fh = await dir.getFileHandle(name, { create: true });
+  const w = await fh.createWritable();
+  await w.write(text);
+  await w.close();
+  return true;
+}
+
+</script>
+<script>
+// FSRS-5 scheduler with default weights. Pure functions, no DOM, so it can be tested in Node.
+// Grades: 1 = Again, 2 = Hard, 3 = Good, 4 = Easy.
+
+const FSRS_W = [0.4072, 1.1829, 3.1262, 15.4722, 7.2102, 0.5316, 1.0651, 0.0234, 1.616, 0.1544,
+  1.0824, 1.9813, 0.0953, 0.2975, 2.2042, 0.2407, 2.9466, 0.5034, 0.6567];
+const FSRS_DECAY = -0.5;
+const FSRS_FACTOR = Math.pow(0.9, 1 / FSRS_DECAY) - 1; // 19/81
+
+function dayIndex(ymdStr) {
+  const [y, m, d] = ymdStr.split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+}
+function dayToYmd(idx) {
+  const d = new Date(idx * 86400000);
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+
+function retrievability(elapsedDays, stability) {
+  return Math.pow(1 + FSRS_FACTOR * elapsedDays / stability, FSRS_DECAY);
+}
+function clampD(d) { return Math.min(Math.max(d, 1), 10); }
+function initDifficulty(g) { return clampD(FSRS_W[4] - Math.exp(FSRS_W[5] * (g - 1)) + 1); }
+function nextDifficulty(d, g) {
+  const delta = d - FSRS_W[6] * (g - 3);
+  return clampD(FSRS_W[7] * initDifficulty(4) + (1 - FSRS_W[7]) * delta);
+}
+function recallStability(d, s, r, g) {
+  const hard = g === 2 ? FSRS_W[15] : 1;
+  const easy = g === 4 ? FSRS_W[16] : 1;
+  return s * (1 + Math.exp(FSRS_W[8]) * (11 - d) * Math.pow(s, -FSRS_W[9]) *
+    (Math.exp((1 - r) * FSRS_W[10]) - 1) * hard * easy);
+}
+function forgetStability(d, s, r) {
+  return FSRS_W[11] * Math.pow(d, -FSRS_W[12]) * (Math.pow(s + 1, FSRS_W[13]) - 1) * Math.exp((1 - r) * FSRS_W[14]);
+}
+function intervalFor(stability, requestedRetention) {
+  const days = stability / FSRS_FACTOR * (Math.pow(requestedRetention, 1 / FSRS_DECAY) - 1);
+  return Math.min(Math.max(Math.round(days), 1), 36500);
+}
+
+// card: null (new) or {s, d, last, due, reps, lapses}. today: 'YYYY-MM-DD'.
+// opts.retention: target recall on review day (default 0.9).
+// opts.maxDays: longest allowed gap in days (default: no cap).
+// opts.learningSteps: first two reviews use short steps (default true).
+// Returns the new card state, including the due date.
+function scheduleReview(card, grade, today, opts = {}) {
+  const retention = opts.retention ?? 0.9;
+  const maxDays = opts.maxDays ?? 36500;
+  const learningSteps = opts.learningSteps !== false;
+  const t = dayIndex(today);
+  const isNew = !card || card.s == null;
+  const priorReps = isNew ? 0 : (card.reps || 0);
+  const learning = learningSteps && priorReps < 2;
+
+  let s, d, lapses = isNew ? 0 : (card.lapses || 0);
+  if (isNew) {
+    s = FSRS_W[grade - 1];
+    d = initDifficulty(grade);
+  } else {
+    const elapsed = Math.max(0, t - dayIndex(card.last));
+    const r = retrievability(elapsed, card.s);
+    if (grade === 1) {
+      s = Math.min(forgetStability(card.d, card.s, r), card.s);
+      d = nextDifficulty(card.d, 1);
+      lapses += 1;
+    } else {
+      s = recallStability(card.d, card.s, r, grade);
+      d = nextDifficulty(card.d, grade);
+    }
+  }
+
+  let days = intervalFor(s, retention);
+  // Learning steps: Again comes back today, Hard and Good tomorrow. Easy follows the schedule.
+  if (learning) {
+    if (grade === 1) days = 0;
+    else if (grade <= 3) days = 1;
+  }
+  days = Math.min(days, maxDays);
+
+  return {
+    s, d, last: today,
+    due: dayToYmd(t + days),
+    reps: priorReps + 1,
+    lapses,
+    learning
+  };
+}
+
+// Current recall probability for a stored card, as a fraction 0..1.
+function currentRecall(card, today) {
+  if (!card || card.s == null) return null;
+  return retrievability(Math.max(0, dayIndex(today) - dayIndex(card.last)), card.s);
+}
+
+if (typeof module !== 'undefined') module.exports = { scheduleReview, currentRecall, dayIndex, dayToYmd };
+
+</script>
+<script>
+// Study sessions: queues, three answer modes, rating, Quizlet re-ask loop, results.
+// Depends on app.js (S, render, commit, helpers) and fsrs.js.
+
+let SESSION = null;
+let STUDY_SETUP = { source: 'due', mode: 'anki', rate: true, decks: [] };
+
+function cardKey(deckId, idx) { return deckId + ':' + idx; }
+function parseKey(key) { const i = key.lastIndexOf(':'); return { deckId: key.slice(0, i), idx: Number(key.slice(i + 1)) }; }
+function findDeck(id) { return S.decks.find((d) => d.id === id); }
+
+// Exams whose coverage includes this deck's lecture.
+function examsCovering(deck) {
+  const lec = S.lectures.find((l) => l.id === deck.lectureId);
+  if (!lec) return [];
+  return S.exams.filter((x) => x.courseId === lec.courseId && coveredLectureIds(x).includes(lec.id));
+}
+
+// Decides, for one card, whether it's hidden right now and how long it may wait between reviews.
+// Active: its exam hasn't happened yet (unit cap). Maintenance: its exam is over (maintenance cap).
+// Cumulative course: active until the course's last exam; after the first exam, low-yield cards are hidden.
+function cardPolicy(deck, card) {
+  const today = todayStr();
+  const high = !card || card.yield !== 'low';
+  const lec = S.lectures.find((l) => l.id === deck.lectureId);
+  const course = lec ? S.courses.find((c) => c.id === lec.courseId) : null;
+  if (!course) return { hidden: false, maxDays: S.settings.maxGapUnit };
+
+  if (course.cumulative) {
+    const exams = S.exams.filter((x) => x.courseId === course.id && x.date);
+    const lastDate = exams.map((x) => x.date).sort().slice(-1)[0];
+    const finished = !!lastDate && lastDate < today;
+    const anyPassed = exams.some((x) => x.date < today);
+    // Once the cumulative final is over, high-yield cards move to maintenance. Low-yield cards stay hidden
+    // from the daily queue and only come back when you review them from their lecture or exam.
+    if (finished) return { hidden: !high, maxDays: S.settings.maxGapMaintenance };
+    return { hidden: !high && anyPassed, maxDays: S.settings.maxGapCumulative };
+  }
+
+  const covering = examsCovering(deck);
+  if (!covering.length) return { hidden: false, maxDays: S.settings.maxGapUnit };
+  const allPassed = covering.every((x) => x.date && x.date < today);
+  if (allPassed) return { hidden: !high, maxDays: S.settings.maxGapMaintenance };
+  return { hidden: false, maxDays: S.settings.maxGapUnit };
+}
+
+// Cards that can be queued right now. Review decks never join the daily queue, and hidden cards are skipped.
+// Hidden cards are skipped in normal sessions. Picking specific decks includes their hidden cards.
+// hiddenOnly limits the pool to hidden cards (used by "Review low-yield" buttons).
+// Archived courses (finished semesters) leave the current screens. Their decks stop feeding the queue.
+function activeCourses() { return S.courses.filter((c) => !c.archived); }
+function isArchivedCourseId(id) { const c = S.courses.find((x) => x.id === id); return !!(c && c.archived); }
+function activeExams() { return S.exams.filter((x) => !isArchivedCourseId(x.courseId)); }
+function deckCourseArchived(d) {
+  const lec = d.lectureId ? S.lectures.find((l) => l.id === d.lectureId) : null;
+  return isArchivedCourseId(lec ? lec.courseId : d.courseId);
+}
+
+function poolRefs(deckIds, hiddenOnly = false) {
+  const explicit = !!(deckIds && deckIds.length);
+  // Daily queue uses lecture decks only. Practice exams and review decks join only when picked explicitly.
+  const decks = (explicit
+    ? S.decks.filter((d) => deckIds.includes(d.id))
+    : S.decks.filter((d) => !d.kind || d.kind === 'lecture')).filter((d) => !deckCourseArchived(d));
+  return decks.flatMap((d) => d.cards
+    .map((c, idx) => ({ deckId: d.id, idx, card: c }))
+    .filter((r) => {
+      const hidden = cardPolicy(d, r.card).hidden;
+      return hiddenOnly ? hidden : (explicit || !hidden);
+    })
+    .map(({ deckId, idx }) => ({ deckId, idx })));
+}
+
+// Returns an array of refs, or null when the source needs something that isn't set up yet.
+function buildQueue(source, deckIds, hiddenOnly = false) {
+  const today = todayStr();
+  if (source && source.startsWith('filter:')) {
+    const f = (S.filters || []).find((x) => x.id === source.slice(7));
+    return f ? filterRefs(f) : [];
+  }
+  const pool = poolRefs(deckIds, hiddenOnly);
+  if (source === 'due') {
+    return capQueue(pool.filter((r) => {
+      const st = S.cards[cardKey(r.deckId, r.idx)];
+      return !st || st.due <= today;
+    }));
+  }
+  if (source === 'weak') {
+    return pool
+      .map((r) => ({ r, rec: currentRecall(S.cards[cardKey(r.deckId, r.idx)], today) }))
+      .filter((x) => x.rec !== null)
+      .sort((a, b) => a.rec - b.rec)
+      .slice(0, 30)
+      .map((x) => x.r);
+  }
+  if (source === 'exam') {
+    const exam = S.exams
+      .filter((e) => e.date >= today && e.courseId)
+      .sort((a, b) => a.date.localeCompare(b.date))[0];
+    if (!exam) return null;
+    const lecIds = coveredLectureIds(exam);
+    return pool.filter((r) => lecIds.includes(findDeck(r.deckId).lectureId));
+  }
+  return pool;
+}
+
+function currentRef() { return SESSION.queue[SESSION.idx]; }
+
+// ---------- session control ----------
+function startSession() {
+  const { source, mode, rate, decks } = STUDY_SETUP;
+  const queue = buildQueue(source, decks, STUDY_SETUP.hiddenOnly);
+  STUDY_SETUP.hiddenOnly = false;
+  if (queue === null) {
+    alert('No upcoming exam found. Add an exam in the Exams page first.');
+    return;
+  }
+  if (!queue.length) {
+    alert('Nothing to study in this queue right now.');
+    return;
+  }
+  SESSION = {
+    queue, idx: 0, mode, rate, round: 1,
+    missed: [], answers: {}, graded: {}, revealed: {}, pre: {},
+    requeue: [], first: [], done: false
+  };
+  render();
+}
+
+function endSession() {
+  SESSION = null;
+  render();
+}
+
+// Applies a grade to a card. Uses the snapshot from before this session, so changing the grade doesn't double-count.
+async function applyGrade(key, grade) {
+  if (!(key in SESSION.pre)) SESSION.pre[key] = S.cards[key] ? { ...S.cards[key] } : null;
+  SESSION.graded[key] = grade;
+  if (SESSION.rate) {
+    const ref = parseKey(key);
+    const deck = findDeck(ref.deckId);
+    const next = scheduleReview(SESSION.pre[key], grade, todayStr(), {
+      retention: S.settings.retention,
+      maxDays: cardPolicy(deck, deck.cards[ref.idx]).maxDays,
+      learningSteps: S.settings.learningSteps
+    });
+    S.cards[key] = next;
+    // Again on a learning card: show it again later in this session.
+    if (next.learning && grade === 1 && !SESSION.requeue.includes(key)) SESSION.requeue.push(key);
+  }
+  await commit();
+}
+
+function recordFirstPass(key, correct) {
+  if (SESSION.round !== 1) return;
+  if (SESSION.first.some((x) => x.key === key)) return;
+  const ref = parseKey(key);
+  const card = findDeck(ref.deckId).cards[ref.idx];
+  SESSION.first.push({ key, correct, slide: card.slide });
+}
+
+function nextCard() {
+  const ref = currentRef();
+  const key = cardKey(ref.deckId, ref.idx);
+  if (SESSION.answers[key] !== undefined || SESSION.revealed[key] || SESSION.graded[key] !== undefined) {
+    const deck = findDeck(ref.deckId);
+    const card = deck && deck.cards[ref.idx];
+    S.reviewLog.push({
+      date: todayStr(), key, mode: SESSION.mode,
+      grade: SESSION.graded[key] ?? null, round: SESSION.round,
+      // Multiple choice: whether the chosen answer was right (kept even when no rating is given).
+      correct: card && SESSION.answers[key] !== undefined ? SESSION.answers[key] === card.answer : undefined
+    });
+  }
+  SESSION.idx++;
+  // Learning-step cards that were missed go to the end of this session.
+  if (SESSION.requeue.length) {
+    for (const k of SESSION.requeue) {
+      SESSION.queue.push(parseKey(k));
+      delete SESSION.answers[k];
+      delete SESSION.graded[k];
+      delete SESSION.revealed[k];
+      delete SESSION.pre[k];
+    }
+    SESSION.requeue = [];
+  }
+  if (SESSION.idx >= SESSION.queue.length) {
+    if (SESSION.mode === 'quizlet' && SESSION.missed.length) {
+      // Quizlet learn mode: missed questions come back until every one is correct.
+      SESSION.queue = SESSION.missed.map(parseKey);
+      SESSION.missed = [];
+      SESSION.idx = 0;
+      SESSION.round++;
+      SESSION.answers = {};
+      SESSION.graded = {};
+      SESSION.revealed = {};
+      SESSION.pre = {};
+    } else {
+      SESSION.done = true;
+    }
+  }
+  saveState(S);
+  render();
+}
+
+// ---------- answer modes ----------
+// When the card comes back if you press this button now (same calculation as grading, nothing saved).
+function intervalLabel(key, g) {
+  const ref = parseKey(key);
+  const deck = findDeck(ref.deckId);
+  const card = deck && deck.cards[ref.idx];
+  if (!card) return '';
+  const next = scheduleReview(S.cards[key] || null, g, todayStr(), {
+    retention: S.settings.retention,
+    maxDays: cardPolicy(deck, card).maxDays,
+    learningSteps: S.settings.learningSteps
+  });
+  if (next.learning && g === 1) return 'again this session';
+  const days = daysBetween(todayStr(), next.due);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'tomorrow';
+  return `in ${days} days`;
+}
+
+// suggested: the rating the app would pick (multiple choice: right = Good, wrong = Again). Highlighted, not applied.
+function gradeRow(key, suggested) {
+  const labels = [[1, 'Again'], [2, 'Hard'], [3, 'Good'], [4, 'Easy']];
+  return `<div class="grades">${labels.map(([g, l]) => {
+    const cls = SESSION.graded[key] === g ? 'picked' : (suggested === g ? 'suggested' : 'ghost');
+    return `<button class="${cls}" data-act="studyGrade" data-g="${g}">${g}. ${l} <span class="meta">(${intervalLabel(key, g)})</span></button>`;
+  }).join('')}</div>`;
+}
+
+function nextButton(key) {
+  const needsRating = SESSION.rate;
+  const ready = needsRating ? SESSION.graded[key] !== undefined : true;
+  if (!ready) return '';
+  const last = SESSION.idx === SESSION.queue.length - 1;
+  const label = !last ? 'Next' : (SESSION.mode === 'quizlet' && SESSION.missed.length ? 'Re-ask missed' : 'Finish');
+  return `<div class="form"><button data-act="studyNext">${label}</button></div>`;
+}
+
+function ankiBody(card, key) {
+  if (!SESSION.revealed[key]) {
+    return `<div class="form"><button data-act="studyReveal">Reveal answer</button></div>`;
+  }
+  const correct = card.options[card.answer];
+  return `<div class="explain"><strong>${esc(correct)}</strong><p>${esc(card.why)}</p></div>
+    ${SESSION.rate ? gradeRow(key) : ''}
+    ${nextButton(key)}`;
+}
+
+function mcBody(card, key) {
+  const chosen = SESSION.answers[key];
+  const answered = chosen !== undefined;
+  const opts = card.options.map((o, i) => {
+    let cls = '';
+    if (answered) {
+      if (i === card.answer) cls = 'good';
+      else if (i === chosen) cls = 'bad';
+    }
+    const sel = !answered && SESSION.selected && SESSION.selected[key] === i ? ' sel' : '';
+    return `<button class="choice ${cls}${sel}" ${answered ? 'disabled' : ''} data-act="studyPick" data-i="${i}">${i + 1}. ${esc(o)}</button>`;
+  }).join('');
+  const feedback = answered
+    ? `<div class="explain"><strong>${chosen === card.answer ? 'Correct.' : 'Not quite.'}</strong> ${esc(card.why)}</div>`
+    : '';
+  return `<div class="choices">${opts}</div>${feedback}
+    ${answered && SESSION.rate ? gradeRow(key, chosen === card.answer ? 3 : 1) : ''}
+    ${answered ? nextButton(key) : ''}`;
+}
+
+async function pickAnswer(i) {
+  const ref = currentRef();
+  const key = cardKey(ref.deckId, ref.idx);
+  if (SESSION.answers[key] !== undefined) return;
+  const card = findDeck(ref.deckId).cards[ref.idx];
+  const correct = i === card.answer;
+  SESSION.answers[key] = i;
+  recordFirstPass(key, correct);
+  if (!correct && !SESSION.missed.includes(key)) SESSION.missed.push(key);
+  if (correct) SESSION.missed = SESSION.missed.filter((k) => k !== key);
+  // With rating on, you pick the rating yourself (1-4). The highlighted one is the suggestion.
+  render();
+}
+
+async function revealAnki() {
+  const ref = currentRef();
+  const key = cardKey(ref.deckId, ref.idx);
+  SESSION.revealed[key] = true;
+  render();
+}
+
+async function gradeAnki(g) {
+  const ref = currentRef();
+  const key = cardKey(ref.deckId, ref.idx);
+  recordFirstPass(key, g >= 3);
+  await applyGrade(key, g);
+}
+
+// ---------- rendering ----------
+function setupHTML() {
+  const due = buildQueue('due', []).length;
+  const deckRows = activeCourses().map((c) => {
+    const lecs = S.lectures.filter((l) => l.courseId === c.id);
+    const items = lecs.map((l) => {
+      const ds = S.decks.filter((d) => d.lectureId === l.id);
+      return ds.map((d) => `<label class="row"><input type="checkbox" data-change="studyDeck" data-id="${d.id}" ${STUDY_SETUP.decks.includes(d.id) ? 'checked' : ''}><span>${esc(l.name)} · ${esc(d.name)}</span><span class="meta">${d.cards.length} cards</span></label>`).join('');
+    }).join('');
+    return items ? `<h3 style="margin-top:14px">${esc(c.name)}</h3>${items}` : '';
+  }).join('');
+  const orphan = S.decks.filter((d) => !S.lectures.some((l) => l.id === d.lectureId));
+  const sel = (field, value, options) => `<select data-change="studySet" data-field="${field}">${options.map(([v, l]) => `<option value="${v}" ${value === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  return `
+    <header class="head"><h1>Study</h1><div class="date">${due} due today</div></header>
+    <section class="glass"><h3>Start a session</h3>
+      <div class="form">
+        <label>Queue ${sel('source', STUDY_SETUP.source, [['due', 'Due today'], ['weak', 'Lowest recall'], ['exam', 'Next exam\'s course'], ['all', 'Everything']])}</label>
+        <label>Mode ${sel('mode', STUDY_SETUP.mode, [['anki', 'Anki reveal'], ['quizlet', 'Quizlet MC (re-ask missed)'], ['hard', 'Hard MC (practice)']])}</label>
+        <label><input type="checkbox" data-change="studySet" data-field="rate" ${STUDY_SETUP.rate ? 'checked' : ''}> Rate cards to set review timing</label>
+      </div>
+      <p class="meta">Tick decks below to limit the session. Leave them all unticked to use every deck.</p>
+      ${deckRows || '<p class="empty">Import a deck in Courses & decks first.</p>'}
+      ${orphan.length ? `<p class="meta">${orphan.length} deck(s) belong to a deleted lecture and are skipped.</p>` : ''}
+      <div class="form"><button data-act="studyStart">Start session</button></div>
+    </section>
+    ${filtersHTML()}`;
+}
+
+function summaryHTML() {
+  const first = SESSION.first;
+  const right = first.filter((x) => x.correct).length;
+  const pct = first.length ? Math.round(100 * right / first.length) : 0;
+  const missedSlides = [...new Set(first.filter((x) => !x.correct).map((x) => x.slide).filter((s) => s !== undefined))];
+  return `<section class="glass"><h3>Session complete</h3>
+    <p>First pass: ${right} of ${first.length} correct (${pct}%).</p>
+    ${missedSlides.length ? `<p class="meta">Missed topics on lecture slides: ${missedSlides.join(', ')}</p>` : ''}
+    <div class="form"><button data-act="studyEnd">Back to setup</button></div>
+  </section>`;
+}
+
+function viewStudy() {
+  // If a deck was deleted during a session, end the session instead of crashing.
+  if (SESSION && !SESSION.done) {
+    const r = SESSION.queue[SESSION.idx];
+    if (!r || !findDeck(r.deckId)) SESSION = null;
+  }
+  if (!SESSION) return setupHTML();
+  const head = `<header class="head"><h1>Study</h1><div class="date">Card ${Math.min(SESSION.idx + 1, SESSION.queue.length)} of ${SESSION.queue.length} · round ${SESSION.round}</div></header>
+    <section class="glass"><div class="form">
+      <button class="${SESSION.mode === 'anki' ? '' : 'ghost'}" data-act="studyMode" data-mode="anki">Anki reveal</button>
+      <button class="${SESSION.mode === 'quizlet' ? '' : 'ghost'}" data-act="studyMode" data-mode="quizlet">Quizlet MC</button>
+      <button class="${SESSION.mode === 'hard' ? '' : 'ghost'}" data-act="studyMode" data-mode="hard">Hard MC</button>
+      <label><input type="checkbox" data-change="studyRate" ${SESSION.rate ? 'checked' : ''}> Rate</label>
+      <button class="ghost" data-act="studyEnd">End session</button>
+    </div></section>`;
+  if (SESSION.done) return head + summaryHTML();
+  const ref = currentRef();
+  const deck = findDeck(ref.deckId);
+  const card = deck.cards[ref.idx];
+  const key = cardKey(ref.deckId, ref.idx);
+  const body = SESSION.mode === 'anki' ? ankiBody(card, key) : mcBody(card, key);
+  return head + `<section class="glass">
+    <div class="meta">${esc(deck.name)}${card.slide !== undefined ? ' · slide ' + esc(card.slide) : ''}</div>
+    <div class="meta keys">Remote: 1-4 choose or rate · Up confirms · Down goes next</div>
+    <h2 class="q">${esc(card.q)}</h2>
+    ${body}
+  </section>`;
+}
+
+// ---------- event hooks used by app.js ----------
+async function studyAct(act, el) {
+  if (act === 'studyStart') return startSession();
+  if (act === 'studyFilter') return startFilterSession(el.dataset.id);
+  if (act === 'studyEnd') return endSession();
+  if (act === 'studyMode') { SESSION.mode = el.dataset.mode; SESSION.answers = {}; SESSION.revealed = {}; SESSION.graded = {}; return render(); }
+  if (act === 'studyPick') return pickAnswer(Number(el.dataset.i));
+  if (act === 'studyReveal') return revealAnki();
+  if (act === 'studyGrade') {
+    const g = Number(el.dataset.g);
+    if (SESSION.mode === 'anki') return gradeAnki(g);
+    const ref = currentRef();
+    return applyGrade(cardKey(ref.deckId, ref.idx), g);
+  }
+  if (act === 'studyNext') return nextCard();
+  if (act === 'studyPractice') {
+    const x = examById(el.dataset.id);
+    const ids = S.decks.filter((d) => d.examId === (x && x.id) && d.kind === 'exam').map((d) => d.id);
+    if (!ids.length) { alert('No practice exam is imported for this exam yet.'); return; }
+    STUDY_SETUP.mode = 'hard';
+    STUDY_SETUP.source = 'all';
+    STUDY_SETUP.decks = ids;
+    VIEW = 'study';
+    return startSession();
+  }
+  // High-yield review decks for one exam: every card, Anki reveal by default (review decks are for keeping retention).
+  if (act === 'studyExamReview') {
+    const x = examById(el.dataset.id);
+    const ids = S.decks.filter((d) => d.examId === (x && x.id) && d.kind === 'review').map((d) => d.id);
+    if (!ids.length) { alert('No high-yield review deck is imported for this exam yet.'); return; }
+    const prev = { mode: STUDY_SETUP.mode, source: STUDY_SETUP.source, decks: STUDY_SETUP.decks };
+    STUDY_SETUP.mode = 'anki';
+    STUDY_SETUP.source = 'all';
+    STUDY_SETUP.decks = ids;
+    VIEW = 'study';
+    startSession();
+    // Put the setup screen's own choices back, so they don't change.
+    Object.assign(STUDY_SETUP, prev);
+  }
+  if (act === 'studyReviewLec') {
+    const ids = S.decks.filter((d) => d.lectureId === el.dataset.id && d.kind !== 'review').map((d) => d.id);
+    return startHiddenReview(ids);
+  }
+  if (act === 'studyReviewExam') {
+    const x = examById(el.dataset.id);
+    const lecs = x ? coveredLectureIds(x) : [];
+    const ids = S.decks.filter((d) => lecs.includes(d.lectureId) && d.kind !== 'review').map((d) => d.id);
+    return startHiddenReview(ids);
+  }
+}
+
+// Starts a session with only the hidden low-yield cards of the given decks.
+function startHiddenReview(deckIds) {
+  if (!deckIds.length) { alert('No decks here yet. Import a deck first.'); return; }
+  STUDY_SETUP.source = 'all';
+  STUDY_SETUP.decks = deckIds;
+  STUDY_SETUP.hiddenOnly = true;
+  VIEW = 'study';
+  const queue = buildQueue('all', deckIds, true);
+  STUDY_SETUP.hiddenOnly = false;
+  if (!queue.length) { alert('No hidden low-yield cards to review here.'); render(); return; }
+  SESSION = {
+    queue, idx: 0, mode: STUDY_SETUP.mode, rate: STUDY_SETUP.rate, round: 1,
+    missed: [], answers: {}, graded: {}, revealed: {}, pre: {},
+    requeue: [], first: [], done: false
+  };
+  render();
+
+}
+
+function studyChange(t) {
+  if (t.dataset.change === 'studySet') {
+    const field = t.dataset.field;
+    STUDY_SETUP[field] = t.type === 'checkbox' ? t.checked : t.value;
+    return render();
+  }
+  if (t.dataset.change === 'studyDeck') {
+    const id = t.dataset.id;
+    STUDY_SETUP.decks = t.checked
+      ? [...STUDY_SETUP.decks, id]
+      : STUDY_SETUP.decks.filter((x) => x !== id);
+    return;
+  }
+  if (t.dataset.change === 'studyRate') {
+    SESSION.rate = t.checked;
+    return render();
+  }
+}
+
+// Daily limit (Settings): total cards for the day, new and review together, across all courses.
+// Cards already reviewed today count against it. Reviews come first, most overdue first.
+// New cards fill the rest: today's lecture first, then older lectures; high-yield before low-yield.
+// Cards that don't fit stay due and show up as overdue, which the warnings on Today pick up.
+// Today's limit: the base daily limit plus any temporary boost that is still active.
+function effectiveDailyLimit() {
+  const base = S.settings.dailyLimit || 400;
+  const b = S.settings.tempLimit;
+  return b && todayStr() <= b.until ? base + b.amount : base;
+}
+
+function capQueue(list) {
+  const today = todayStr();
+  const limit = effectiveDailyLimit();
+  const usedToday = new Set(S.reviewLog.filter((r) => r.date === today).map((r) => r.key)).size;
+  const room = Math.max(0, limit - usedToday);
+  // Recovery mode: new cards pause, and overdue cards only show on the day they are assigned to.
+  const recovering = isRecovery();
+  const asg = recovering ? recoveryAssignments() : null;
+  const pool = recovering
+    ? list.filter((r) => {
+        const k = cardKey(r.deckId, r.idx);
+        const st = S.cards[k];
+        return st && (st.due >= today || asg.get(k) === 0);
+      })
+    : list;
+  const reviews = pool
+    .filter((r) => S.cards[cardKey(r.deckId, r.idx)])
+    .sort((a, b) => S.cards[cardKey(a.deckId, a.idx)].due.localeCompare(S.cards[cardKey(b.deckId, b.idx)].due));
+  // Heavy-week plan: extra minutes today pull in the cards due soonest (within 14 days), one card per minute of extra time.
+  const extraToday = (S.timeExtra || {})[today] || 0;
+  const ahead = !recovering && extraToday > 0
+    ? poolRefs([])
+        .map((r) => ({ deckId: r.deckId, idx: r.idx, st: S.cards[cardKey(r.deckId, r.idx)] }))
+        .filter((x) => x.st && x.st.due > today && x.st.due <= addDays(today, 14))
+        .sort((a, b) => a.st.due.localeCompare(b.st.due))
+        .slice(0, Math.floor(extraToday / cardMinutes(false)))
+        .map((x) => ({ deckId: x.deckId, idx: x.idx }))
+    : [];
+  const news = recovering ? [] : pool
+    .filter((r) => !S.cards[cardKey(r.deckId, r.idx)])
+    .sort(newCardCompare);
+  const out = [...reviews.slice(0, room)];
+  const withAhead = out.concat(ahead.slice(0, Math.max(0, room - out.length)));
+  return withAhead.concat(news.slice(0, Math.max(0, room - withAhead.length)));
+}
+
+// Orders new cards: today's lecture, then older lectures by date; within each, high-yield before low-yield.
+function newCardRank(r) {
+  const today = todayStr();
+  const deck = findDeck(r.deckId);
+  const lec = deck && S.lectures.find((l) => l.id === deck.lectureId);
+  const card = deck && deck.cards[r.idx];
+  return {
+    today: lec && lec.date === today ? 0 : 1,
+    low: card && card.yield === 'low' ? 1 : 0,
+    date: (lec && lec.date) || '9999-12-31'
+  };
+}
+
+function newCardCompare(a, b) {
+  const x = newCardRank(a);
+  const y = newCardRank(b);
+  return x.today - y.today || x.low - y.low || x.date.localeCompare(y.date);
+}
+
+</script>
+<script>
+// Exams: coverage rules, grades, difficulty, notes, attached decks, and automatic deck review status.
+// Depends on app.js (S, commit, helpers) and study.js (cardKey).
+
+function examsOf(courseId) {
+  return S.exams
+    .filter((x) => x.courseId === courseId)
+    .sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.number - b.number);
+}
+function examById(id) { return S.exams.find((x) => x.id === id); }
+// Lecture decks of this course, plus exam-level decks (practice exams and review decks) stored under it.
+function courseDecks(courseId) {
+  const lecIds = S.lectures.filter((l) => l.courseId === courseId).map((l) => l.id);
+  return S.decks.filter((d) => lecIds.includes(d.lectureId) || d.courseId === courseId);
+}
+function lectureName(id) { const l = S.lectures.find((x) => x.id === id); return l ? l.name : ''; }
+function courseLectures(courseId) {
+  return S.lectures
+    .filter((l) => l.courseId === courseId)
+    .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+}
+
+// Lectures an exam covers. The rule sets the starting list, then manual ticks on or off individual lectures.
+// Changing the rule clears manual ticks (see examChange).
+function coveredLectureIds(x) {
+  const cov = x.coverage || {};
+  const lecs = courseLectures(x.courseId);
+  const before = lecs.filter((l) => !l.date || !x.date || l.date <= x.date);
+  let ids;
+  if (cov.rule === 'last') ids = before.slice(-(Number(cov.n) || 0)).map((l) => l.id);
+  else if (cov.rule === 'all') ids = before.map((l) => l.id);
+  else if (cov.rule === 'unit') ids = lecs.filter((l) => l.unit && l.unit === cov.unit).map((l) => l.id);
+  else ids = [];
+  const manual = cov.manual || {};
+  for (const id of Object.keys(manual)) {
+    if (manual[id]) { if (!ids.includes(id)) ids.push(id); }
+    else ids = ids.filter((i) => i !== id);
+  }
+  return ids;
+}
+function coverageLabel(x) {
+  const cov = x.coverage || {};
+  if (cov.rule === 'last') return `Last ${cov.n} lectures`;
+  if (cov.rule === 'all') return 'All lectures so far';
+  if (cov.rule === 'unit') return `Unit: ${cov.unit}`;
+  return 'Coverage not set';
+}
+
+// red: no cards reviewed yet. yellow: some overdue or still new. green: all caught up.
+function deckStatus(deck) {
+  const today = todayStr();
+  let seen = 0, overdue = false;
+  deck.cards.forEach((_, i) => {
+    const st = S.cards[cardKey(deck.id, i)];
+    if (st) { seen++; if (st.due < today) overdue = true; }
+  });
+  if (seen === 0) return 'red';
+  if (overdue || seen < deck.cards.length) return 'yellow';
+  return 'green';
+}
+function statusColor(s) { return { red: '#9B2C3C', yellow: '#C08A2B', green: '#5E8C74' }[s]; }
+function deckLastReviewed(deck) {
+  const dates = S.reviewLog.filter((r) => r.key.startsWith(deck.id + ':')).map((r) => r.date);
+  return dates.length ? dates.sort().slice(-1)[0] : '';
+}
+
+// Shown on Today and Week. Exams are always treated as major.
+function examRow(x) {
+  return `<div class="row major"><span class="badge">Exam</span><span>${esc(courseName(x.courseId))} · Exam ${x.number}</span><span class="meta">${fmtDate(x.date)}</span></div>`;
+}
+
+function deckLine(d) {
+  const st = deckStatus(d);
+  const last = deckLastReviewed(d);
+  return `<div class="deck-line">
+    <div class="row">
+      <span class="dot" style="background:${statusColor(st)}" title="${st}"></span>
+      <strong>${esc(d.name)}</strong>
+      <span class="meta">${esc(lectureName(d.lectureId))} · ${d.cards.length} cards${last ? ' · last reviewed ' + fmtDate(last) : ''}</span>
+      <button class="x" data-act="detachDeck" data-id="${d.id}">Remove</button>
+      <button class="x" data-act="del" data-kind="deck" data-id="${d.id}">Delete deck</button>
+    </div>
+    <div class="form">
+      <input type="url" value="${esc(d.deckLink || '')}" placeholder="Link to deck (optional)" data-change="deckField" data-id="${d.id}" data-field="deckLink" style="flex:1;min-width:220px">
+    </div>
+    <textarea class="notes" data-change="deckField" data-id="${d.id}" data-field="deckNotes" placeholder="How well this deck matched the exam">${esc(d.deckNotes || '')}</textarea>
+  </div>`;
+}
+
+function coverageBlock(x) {
+  const cov = x.coverage || {};
+  const lecs = courseLectures(x.courseId);
+  const covered = coveredLectureIds(x);
+  const rule = cov.rule || '';
+  return `<div class="coverage">
+    <h4>Covers</h4>
+    <div class="form">
+      <select data-change="examCov" data-id="${x.id}" data-field="rule">
+        <option value="" ${!rule ? 'selected' : ''}>Choose…</option>
+        <option value="last" ${rule === 'last' ? 'selected' : ''}>Last N lectures</option>
+        <option value="all" ${rule === 'all' ? 'selected' : ''}>All lectures so far</option>
+        <option value="unit" ${rule === 'unit' ? 'selected' : ''}>One unit</option>
+      </select>
+      ${rule === 'last' ? `<label>N <input type="number" min="1" value="${cov.n || ''}" data-change="examCov" data-id="${x.id}" data-field="n" style="width:80px"></label>` : ''}
+      ${rule === 'unit' ? `<label>Unit <input value="${esc(cov.unit || '')}" data-change="examCov" data-id="${x.id}" data-field="unit" style="width:140px"></label>` : ''}
+    </div>
+    ${lecs.length ? lecs.map((l) => `<label class="row">
+      <input type="checkbox" data-change="examLec" data-id="${x.id}" data-lec="${l.id}" ${covered.includes(l.id) ? 'checked' : ''}>
+      <span>${esc(l.name)}</span><span class="meta">${esc(l.unit || '')} ${l.date ? fmtDate(l.date) : ''}</span>
+    </label>`).join('') : empty('No lectures in this course yet.')}
+    <p class="meta">${covered.length} of ${lecs.length} lectures covered · ${esc(coverageLabel(x))}</p>
+  </div>`;
+}
+
+function viewExams() {
+  if (!S.courses.length) return `<header class="head"><h1>Exams</h1></header>${empty('Add a course first in Courses & decks.')}`;
+  const blocksFor = (list) => list.map((c) => {
+    const exams = examsOf(c.id);
+    const decks = courseDecks(c.id);
+    const examBlocks = exams.map((x) => {
+      const attached = decks.filter((d) => d.examId === x.id);
+      const options = decks
+        .filter((d) => d.examId !== x.id)
+        .map((d) => {
+          const other = d.examId ? examById(d.examId) : null;
+          return `<option value="${d.id}">${esc(d.name)}${other ? ' (now on Exam ' + other.number + ')' : ''}</option>`;
+        }).join('');
+      return `<section class="glass exam-card">
+        <h3><span>Exam ${x.number} · ${fmtDate(x.date)}</span>
+          <span><button class="ghost" data-act="studyPractice" data-id="${x.id}">Practice exam</button>
+          <button class="ghost" data-act="studyExamReview" data-id="${x.id}">High-yield review</button>
+          <button class="ghost" data-act="studyReviewExam" data-id="${x.id}">Review low-yield</button>
+          <button class="x" data-act="del" data-kind="exam" data-id="${x.id}">Delete exam</button></span></h3>
+        ${coverageBlock(x)}
+        <div class="form">
+          <label>Grade <input value="${esc(x.grade)}" placeholder="e.g. 87%" data-change="examField" data-id="${x.id}" data-field="grade" style="width:110px"></label>
+          <label>Difficulty <select data-change="examField" data-id="${x.id}" data-field="difficulty">
+            ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${Number(x.difficulty) === n ? 'selected' : ''}>${n}</option>`).join('')}
+          </select></label>
+          <label><input type="checkbox" data-change="examField" data-id="${x.id}" data-field="shared" ${x.shared ? 'checked' : ''}> Include in shared course guide</label>
+          <label><input type="checkbox" data-change="examField" data-id="${x.id}" data-field="showGrade" ${x.showGrade ? 'checked' : ''}> Include grade in guide</label>
+        </div>
+        <label class="meta">Notes for future students</label>
+        <textarea class="notes" data-change="examField" data-id="${x.id}" data-field="notes" placeholder="Tips, what to focus on, how it was graded">${esc(x.notes)}</textarea>
+        <h4>Decks for this exam</h4>
+        ${attached.map(deckLine).join('') || empty('No decks attached yet.')}
+        <div class="form">
+          <button class="ghost" type="button" data-act="copyPrompt" data-kind="review" data-id="${x.id}">Copy prompt: review deck</button>
+          <button class="ghost" type="button" data-act="copyPrompt" data-kind="practice" data-id="${x.id}">Copy prompt: practice exam</button>
+        </div>
+        <form data-form="importExamDeck" data-exam="${x.id}" class="form">
+          <input type="file" name="file" accept=".html,.htm" required>
+          <select name="kind">
+            <option value="review">High-yield review deck</option>
+            <option value="exam">Practice exam</option>
+          </select>
+          <button class="ghost">Import to this exam</button>
+        </form>
+        ${options ? `<div class="form"><select data-change="examDeck" data-exam="${x.id}"><option value="">Attach a deck…</option>${options}</select></div>` : ''}
+      </section>`;
+    }).join('');
+    return `<section class="glass">
+      <h3>${esc(c.name)} <span class="meta">${exams.length} exam${exams.length === 1 ? '' : 's'}</span></h3>
+      ${examBlocks || empty('No exams yet.')}
+      <form data-form="addExam" class="form">
+        <input type="hidden" name="courseId" value="${c.id}">
+        <input type="number" name="number" min="1" placeholder="Exam #" required style="width:100px">
+        <input type="date" name="date">
+        <select name="rule" required>
+          <option value="">Covers…</option>
+          <option value="last">Last N lectures</option>
+          <option value="all">All lectures so far</option>
+          <option value="unit">One unit</option>
+        </select>
+        <input type="number" name="n" min="1" placeholder="N (for last N)" style="width:150px">
+        <input name="unit" placeholder="Unit (for one unit)" style="width:160px">
+        <button class="ghost">Add exam</button>
+      </form>
+    </section>`;
+  }).join('');
+  const archived = S.courses.filter((c) => c.archived);
+  return `<header class="head"><h1>Exams</h1><div class="date">Grades stay private unless you tick "Include grade" on a shared exam</div><button class="ghost" data-act="exportGuide">Export course guide</button></header>${prepPanelHTML()}${blocksFor(activeCourses())}
+    ${archived.length ? `<details class="glass"><summary><strong>Archived courses</strong> <span class="meta">finished semesters, still readable</span></summary>${blocksFor(archived)}</details>` : ''}`;
+}
+
+async function examChange(t) {
+  const kind = t.dataset.change;
+  if (kind === 'examField') {
+    const x = examById(t.dataset.id);
+    if (!x) return;
+    const field = t.dataset.field;
+    x[field] = t.type === 'checkbox' ? t.checked : (field === 'difficulty' ? Number(t.value) : t.value);
+  } else if (kind === 'examCov') {
+    const x = examById(t.dataset.id);
+    if (!x) return;
+    const field = t.dataset.field;
+    x.coverage = x.coverage || {};
+    if (field === 'rule') {
+      // Changing the rule starts fresh, so old manual ticks don't carry over.
+      x.coverage = { rule: t.value, manual: {} };
+    } else if (field === 'n') {
+      x.coverage.n = Number(t.value) || undefined;
+    } else if (field === 'unit') {
+      x.coverage.unit = t.value;
+    }
+  } else if (kind === 'examLec') {
+    const x = examById(t.dataset.id);
+    if (!x) return;
+    x.coverage = x.coverage || {};
+    x.coverage.manual = { ...(x.coverage.manual || {}), [t.dataset.lec]: t.checked };
+  } else if (kind === 'deckField') {
+    const d = S.decks.find((z) => z.id === t.dataset.id);
+    if (d) d[t.dataset.field] = t.value;
+  } else if (kind === 'examDeck') {
+    const d = S.decks.find((z) => z.id === t.value);
+    if (d) d.examId = t.dataset.exam;
+  }
+  await commit();
+}
+
+async function examAct(act, el) {
+  if (act === 'detachDeck') {
+    const d = S.decks.find((z) => z.id === el.dataset.id);
+    if (d) d.examId = '';
+    await commit();
+  }
+}
+
+async function examSubmit(f) {
+  const v = (name) => f.elements[name]?.value?.trim() ?? '';
+  const rule = v('rule');
+  const n = Number(v('n')) || undefined;
+  const unit = v('unit');
+  if (!rule) { alert('Choose what this exam covers.'); return; }
+  if (rule === 'last' && !n) { alert('Enter how many lectures the exam covers (N).'); return; }
+  if (rule === 'unit' && !unit) { alert('Enter the unit this exam covers.'); return; }
+  S.exams.push({
+    id: uid('x_'),
+    courseId: v('courseId'),
+    number: Number(v('number')) || 1,
+    date: v('date'),
+    grade: '',
+    difficulty: 3,
+    notes: '',
+    shared: false,
+    coverage: { rule, n, unit: unit || undefined, manual: {} }
+  });
+  f.reset();
+  await commit();
+}
+
+</script>
+<script>
+// Today screen: urgency list, "I'm overwhelmed" focus view, class progress rings with breakdowns,
+// and 7-day heatmaps. Depends on app.js helpers, study.js (cardKey, cardPolicy) and exams.js.
+
+let OVERWHELMED = false;
+
+// Overdue warning levels from Settings: yellow and red thresholds.
+function overdueLevel(n) {
+  if (n >= S.settings.overdueRed) return 'red';
+  if (n >= S.settings.overdueYellow) return 'yellow';
+  return 'ok';
+}
+function overdueColor(n) {
+  const lvl = overdueLevel(n);
+  return lvl === 'red' ? '#9B2C3C' : lvl === 'yellow' ? '#C08A2B' : 'inherit';
+}
+// Banner on Today when the overdue backlog across all courses reaches a threshold.
+function overdueBannerHTML() {
+  const total = overdueCards().length;
+  recoveryAutoOff();
+  const lvl = overdueLevel(total);
+  if (isRecovery()) return recoveryBannerHTML(total, lvl);
+  if (lvl === 'ok') return '';
+  return recoveryBannerHTML(total, lvl);
+}
+
+function courseDeckCards(courseId) {
+  const lecIds = courseLectures(courseId).map((l) => l.id);
+  const out = [];
+  S.decks
+    .filter((d) => lecIds.includes(d.lectureId) && d.kind !== 'review')
+    .forEach((d) => d.cards.forEach((card, idx) => out.push({ deck: d, idx, card, key: cardKey(d.id, idx) })));
+  return out;
+}
+
+function scoreColor(score) {
+  if (score >= 80) return '#5E8C74';
+  if (score >= 50) return '#C08A2B';
+  return '#9B2C3C';
+}
+
+// Four equal measures, each 0 to 100. See the plan for definitions.
+function classScore(course) {
+  const today = todayStr();
+  const cards = courseDeckCards(course.id);
+  const dueToday = cards.filter((c) => {
+    const st = S.cards[c.key];
+    return !cardPolicy(c.deck, c.card).hidden && (!st || st.due <= today);
+  });
+  const keys = new Set(cards.map((c) => c.key));
+  const doneKeys = new Set(S.reviewLog.filter((r) => r.date === today && keys.has(r.key)).map((r) => r.key));
+  const doneCount = dueToday.filter((c) => doneKeys.has(c.key)).length;
+  const todayPct = dueToday.length ? Math.round(100 * doneCount / dueToday.length) : 100;
+
+  const seen = cards.filter((c) => S.cards[c.key]);
+  const overdue = seen.filter((c) => S.cards[c.key].due < today).length;
+  const notOverdue = seen.length ? Math.round(100 * (seen.length - overdue) / seen.length) : 0;
+
+  const lecs = courseLectures(course.id);
+  const cov = lecs.length ? Math.round(100 * lecs.reduce((sum, l) => {
+    const p = l.progress || {};
+    const generated = S.decks.some((d) => d.lectureId === l.id) ? 1 : 0;
+    return sum + (generated + (p.firstPass ? 1 : 0) + (p.secondPass ? 1 : 0) + (p.ankiDone ? 1 : 0)) / 4;
+  }, 0) / lecs.length) : 0;
+
+  const recalls = seen.map((c) => currentRecall(S.cards[c.key], today)).filter((x) => x !== null);
+  const recall = recalls.length ? Math.round(100 * recalls.reduce((a, b) => a + b, 0) / recalls.length) : 0;
+
+  const score = Math.round((todayPct + notOverdue + cov + recall) / 4);
+  const overdueActive = seen.filter((c) => S.cards[c.key].due < today && !cardPolicy(c.deck, c.card).hidden).length;
+  return { score, todayPct, notOverdue, cov, recall, dueToday: dueToday.length, doneCount, overdue, overdueActive };
+}
+
+// Last 7 days, true where any card in this class was reviewed that day.
+function classHeatmap(course) {
+  const keys = new Set(courseDeckCards(course.id).map((c) => c.key));
+  return [...Array(7)].map((_, i) => {
+    const date = addDays(todayStr(), i - 6);
+    return { date, studied: S.reviewLog.some((r) => r.date === date && keys.has(r.key)) };
+  });
+}
+
+// Urgency order: 1) upcoming exams and incomplete majors, 2) overdue assignments,
+// 3) cards due today per class, 4) other assignments due within 7 days. Within a group, earliest date first.
+function urgentItems() {
+  const today = todayStr();
+  const items = [];
+  activeExams().filter((x) => x.date && x.date >= today).forEach((x) => items.push({
+    rank: 1, date: x.date, label: `${courseName(x.courseId)} · Exam ${x.number}`, meta: fmtDate(x.date), major: true
+  }));
+  S.assignments.filter((a) => !a.done && a.major).forEach((a) => items.push({
+    rank: 1, date: a.due, label: `Major: ${a.title}`, meta: `due ${fmtDate(a.due)}`, major: true
+  }));
+  S.assignments.filter((a) => !a.done && !a.major && a.due < today).forEach((a) => items.push({
+    rank: 2, date: a.due, label: a.title, meta: `overdue, due ${fmtDate(a.due)}`
+  }));
+  activeCourses().forEach((c) => {
+    const s = classScore(c);
+    const n = s.dueToday - s.doneCount;
+    if (n > 0) items.push({ rank: 3, date: today, label: `${c.name}: ${n} card${n === 1 ? '' : 's'} due`, meta: 'study' });
+  });
+  S.assignments.filter((a) => !a.done && !a.major && a.due >= today && a.due <= addDays(today, 7)).forEach((a) => items.push({
+    rank: 4, date: a.due, label: a.title, meta: `due ${fmtDate(a.due)}`
+  }));
+  return items.sort((a, b) => a.rank - b.rank || a.date.localeCompare(b.date));
+}
+
+function urgentRow(item) {
+  return `<div class="row ${item.major ? 'major' : ''}">${item.major ? '<span class="badge">Major</span>' : ''}<span>${esc(item.label)}</span><span class="meta">${esc(item.meta)}</span></div>`;
+}
+
+function classCard(course) {
+  const s = classScore(course);
+  const color = scoreColor(s.score);
+  const C = 2 * Math.PI * 40;
+  const bars = [
+    ['Today\'s cards done', s.todayPct],
+    ['Nothing overdue', s.notOverdue],
+    ['Lecture coverage', s.cov],
+    ['Recall strength', s.recall]
+  ];
+  const heat = classHeatmap(course);
+  return `<section class="glass class-card">
+    <div class="class-head">
+      <svg width="92" height="92" viewBox="0 0 100 100" aria-label="${esc(course.name)} score ${s.score}">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#E4D6D9" stroke-width="9"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="${(s.score / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>
+        <text x="50" y="56" text-anchor="middle" font-size="18" font-weight="700" fill="#3E0F1F">${s.score}</text>
+      </svg>
+      <div>
+        <h3 style="margin:0"><span class="dot" style="background:${esc(course.color)}"></span> ${esc(course.name)}</h3>
+        <div class="meta">${s.dueToday - s.doneCount} left today · <span style="color:${overdueColor(s.overdueActive)}">${s.overdueActive} overdue${overdueLevel(s.overdueActive) === 'ok' ? '' : ' · backlog ' + overdueLevel(s.overdueActive)}</span></div>
+      </div>
+    </div>
+    ${bars.map(([label, v]) => `<div class="bl">
+      <div class="t"><span>${label}</span><span>${v}%</span></div>
+      <div class="bar"><div class="fill" style="width:${v}%;background:${color}"></div></div>
+    </div>`).join('')}
+    <div class="heat" aria-label="Last 7 days">
+      ${heat.map((d) => `<span class="cell ${d.studied ? 'on' : ''}" title="${fmtDate(d.date)}${d.studied ? ': studied' : ''}"></span>`).join('')}
+    </div>
+    <div class="meta">Last 7 days</div>
+  </section>`;
+}
+
+function nextWeekBox(t) {
+  const nwStart = addDays(weekStart(t), 7);
+  const nwEnd = addDays(nwStart, 6);
+  const items = [
+    ...S.assignments.filter((a) => !a.done && a.due >= nwStart && a.due <= nwEnd)
+      .map((a) => ({ date: a.due, big: !!a.major, html: assignRow(a) })),
+    ...S.events.filter((e) => e.date >= nwStart && e.date <= nwEnd)
+      .map((e) => ({ date: e.date, big: e.type === 'exam', html: eventRow(e) })),
+    ...activeExams().filter((x) => x.date >= nwStart && x.date <= nwEnd)
+      .map((x) => ({ date: x.date, big: true, html: examRow(x) }))
+  ].sort((x, y) => x.date.localeCompare(y.date) || (y.big - x.big));
+  const bigCount = items.filter((i) => i.big).length;
+  return `<section class="glass wide ${bigCount ? 'alert' : ''}">
+    <h3>Next week <span class="meta">${fmtDate(nwStart)} – ${fmtDate(nwEnd)}${bigCount ? ` · ${bigCount} major` : ''}</span></h3>
+    ${items.map((i) => i.html).join('') || empty('Nothing due or scheduled next week yet.')}
+  </section>`;
+}
+
+function viewTodayScreen() {
+  const t = todayStr();
+  const header = `<header class="head"><h1>${greet()}</h1>
+    <div class="form">
+      <div class="date">${fmtDate(t)}${S.lastBackup ? ' · last backup ' + esc(new Date(S.lastBackup).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })) : ' · no backup yet'}</div>
+      <button class="${OVERWHELMED ? '' : 'ghost'}" data-act="toggleFocus">${OVERWHELMED ? 'Show everything' : 'I\'m overwhelmed'}</button>
+    </div></header>`;
+  const urgent = urgentItems();
+
+  if (OVERWHELMED) {
+    const top = urgent.slice(0, 3);
+    return `${header}${overdueBannerHTML()}${paceBannerHTML()}${heavyPopupHTML()}${timePromptHTML()}
+      <section class="glass"><h3>Just these three</h3>
+        ${top.map(urgentRow).join('') || empty('Nothing urgent right now. Enjoy it.')}
+      </section>`;
+  }
+
+  const todayEvents = [
+    ...S.events.filter((e) => e.date === t).map(eventRow),
+    ...activeExams().filter((x) => x.date === t).map(examRow)
+  ].join('');
+
+  return `${header}${overdueBannerHTML()}${paceBannerHTML()}${heavyPopupHTML()}${timePromptHTML()}
+    <div class="grid2">
+      <section class="glass wide"><h3>Most urgent <span class="meta">${urgent.length} item${urgent.length === 1 ? '' : 's'}</span></h3>
+        ${urgent.map(urgentRow).join('') || empty('Nothing urgent right now.')}
+      </section>
+      <section class="glass wide"><h3>Class progress <span class="meta">score = average of four measures</span></h3>
+        <div class="class-grid">${activeCourses().map(classCard).join('') || empty('Add a course to see its progress.')}</div>
+      </section>
+      <section class="glass"><h3>Today's events</h3>
+        ${todayEvents || empty('Nothing scheduled today.')}
+      </section>
+      <section class="glass"><h3>Study</h3>
+        <p>${buildQueue('due', []).length} cards due today · ${S.decks.length} decks, ${totalCards()} cards loaded.</p>
+        <div class="form"><button data-act="nav" data-view="study">Start studying</button></div>
+      </section>
+      ${nextWeekBox(t)}
+    </div>`;
+}
+
+// ---------- heavy week popup ----------
+const HEAVY_DAYS = 7;
+const BOOST_STEP = 10;
+const BOOST_MAX = 200;
+
+function boostActive() {
+  const b = S.settings.tempLimit;
+  return !!(b && todayStr() <= b.until);
+}
+
+// Cards due on each of the next `days` days, starting today. Overdue cards count on today.
+// Same pool as the daily queue, before the limit is applied.
+function dueLoad(days) {
+  const t = todayStr();
+  const load = Array(days).fill(0);
+  poolRefs([]).forEach((r) => {
+    const st = S.cards[cardKey(r.deckId, r.idx)];
+    const due = !st || st.due < t ? t : st.due;
+    const i = daysBetween(t, due);
+    if (i >= 0 && i < days) load[i]++;
+  });
+  return load;
+}
+
+// Cards still waiting at the end of each day, given the limit for that day.
+function carryByDay(load, limitFor) {
+  let carry = 0;
+  return load.map((n, i) => { carry = Math.max(0, n + carry - limitFor(i)); return carry; });
+}
+
+// Heavy week: any card pushed past its day within the next 7 days.
+// The boost is the smallest step (10 to 200) that gets all of them done within the week.
+function heavyWeekPlan() {
+  if (boostActive() || isRecovery()) return null;
+  const base = S.settings.dailyLimit || 400;
+  const load = dueLoad(HEAVY_DAYS);
+  if (Math.max(...carryByDay(load, () => base)) === 0) return null;
+  let amount = BOOST_MAX;
+  for (let e = BOOST_STEP; e <= BOOST_MAX; e += BOOST_STEP) {
+    if (Math.max(...carryByDay(load, () => base + e)) === 0) { amount = e; break; }
+  }
+  const remaining = carryByDay(load, () => base + amount)[HEAVY_DAYS - 1];
+  return { base, total: load.reduce((a, b) => a + b, 0), amount, remaining };
+}
+
+function heavyPopupHTML() {
+  if (S.settings.heavyPromptDate === todayStr()) return '';
+  const plan = heavyWeekPlan();
+  if (!plan) return '';
+  const { base, total, amount, remaining } = plan;
+  const note = remaining > 0
+    ? `<p class="meta">Even at +${amount}, about ${remaining} cards would still be waiting at the end of the week. Consider pausing new cards for a few days.</p>`
+    : '';
+  return `<div class="modal-back"><div class="modal glass">
+    <h3>Heavy week ahead</h3>
+    <p>${total} cards are due in the next 7 days, and your limit is ${base} a day. Without a change, cards get pushed back and pile up.</p>
+    <p>Raise the limit to <strong>${base + amount}</strong> for the next 7 days, then it goes back to ${base}.</p>
+    ${note}
+    <form data-form="tempLimit" class="form">
+      <label>Extra cards a day <input type="number" name="amount" min="${BOOST_STEP}" max="${BOOST_MAX}" step="${BOOST_STEP}" value="${amount}" style="width:90px"></label>
+      <button>Raise limit</button>
+      <button class="ghost" type="button" data-act="heavyDismiss">Keep ${base}</button>
+    </form>
+  </div></div>`;
+}
+
+function setTempLimit(f) {
+  const amount = Math.min(BOOST_MAX, Math.max(BOOST_STEP, Number(f.elements.amount.value) || BOOST_STEP));
+  S.settings.tempLimit = { amount, until: addDays(todayStr(), HEAVY_DAYS - 1) };
+  S.settings.heavyPromptDate = todayStr();
+}
+
+// ---------- pace check ----------
+// For each upcoming exam: cards in its covered lectures that you haven't started, divided by the days left,
+// compared with the room your daily limit leaves after reviews. Warns when the room is too small.
+function examLabel(x) {
+  return `Exam ${x.number} · ${courseName(x.courseId)}`;
+}
+
+// Average number of reviews per day over the next `days` days. Overdue cards count on today.
+function avgReviewLoad(days) {
+  if (days <= 0) return 0;
+  const t = todayStr();
+  let total = 0;
+  poolRefs([]).forEach((r) => {
+    const st = S.cards[cardKey(r.deckId, r.idx)];
+    if (!st) return;
+    const i = Math.max(0, daysBetween(t, st.due));
+    if (i < days) total++;
+  });
+  return total / days;
+}
+
+function paceWarnings() {
+  const t = todayStr();
+  const out = [];
+  activeExams().filter((x) => x.date && x.date > t).forEach((x) => {
+    const daysLeft = daysBetween(t, x.date);
+    const covered = new Set(coveredLectureIds(x));
+    let unseen = 0;
+    S.decks
+      .filter((d) => (!d.kind || d.kind === 'lecture') && covered.has(d.lectureId))
+      .forEach((d) => d.cards.forEach((card, idx) => {
+        if (!S.cards[cardKey(d.id, idx)] && !cardPolicy(d, card).hidden) unseen++;
+      }));
+    if (!unseen) return;
+    const reviewLoad = avgReviewLoad(Math.min(daysLeft, 14));
+    const room = Math.max(0, effectiveDailyLimit() - reviewLoad);
+    const needed = Math.ceil(unseen / daysLeft);
+    if (needed <= room) return;
+    out.push({
+      exam: x, daysLeft, unseen, needed,
+      room: Math.floor(room),
+      suggested: Math.ceil((reviewLoad + needed) / 10) * 10
+    });
+  });
+  return out.sort((a, b) => a.daysLeft - b.daysLeft);
+}
+
+function paceBannerHTML() {
+  const warns = paceWarnings();
+  if (!warns.length) return '';
+  const rows = warns.slice(0, 2).map((p) => `<div class="row">
+      <span><strong>${esc(examLabel(p.exam))}</strong> in ${p.daysLeft} day${p.daysLeft === 1 ? '' : 's'}: ${p.unseen} new cards not started yet. You need about ${p.needed} a day, but your limit leaves room for about ${p.room}.</span>
+      <button class="ghost" data-act="paceSetLimit" data-limit="${p.suggested}">Set daily limit to ${p.suggested}</button>
+    </div>`).join('');
+  return `<section class="glass"><h3>Pace check</h3>${rows}
+    <p class="meta">Setting the limit changes it in Settings, and you can lower it there later.</p></section>`;
+}
+
+</script>
+<script>
+// Generation prompts and deck import checks. Depends on app.js helpers.
+
+// ---------- prompts (copied into Claude, outside the app) ----------
+const CARD_FIELDS = `Each question is one object with exactly these fields:
+- "q": the question text. One clear question with no answer hints.
+- "options": exactly 4 strings.
+- "answer": the position (0, 1, 2, or 3) of the correct option. Vary this across questions.
+- "why": 1 to 3 sentences that explain why the correct option is right and why the most tempting wrong option is wrong.
+- "slide": the lecture slide number the question comes from (a whole number).
+- "yield": "high" if it's core, likely-to-be-tested material, or "low" if it's a fine detail.
+- "tags": a list of 1 to 3 short topic tags, such as "antibiotics" or "mechanism".`;
+
+const DECK_FORMAT = `Output format:
+- Return ONLY one complete HTML file in a single code block. Nothing before or after it.
+- The file must work on its own: a simple quiz page that shows each question, its four options, and after an answer, whether it was right and the explanation. No internet, no outside files.
+- Include exactly one line that begins with "const all=" followed by the JSON array of questions, then ";". Keep this exact name and format. The app reads that line.`;
+
+const DISTRACTOR_RULES = `Question-writing rules:
+- Wrong options must be plausible: same category as the right answer, and based on common mistakes.
+- Do not use "all of the above", "none of the above", or obvious giveaways like "always".
+- Do not invent facts. If the material doesn't cover something, leave it out.`;
+
+function lecturePrompt(course, lecture) {
+  return `Make a study deck for ${course.name}, lecture "${lecture.name}"${lecture.unit ? ` (${lecture.unit})` : ''}. I'm attaching the lecture slides and notes.
+
+Cover every testable concept in this lecture, with as many multiple-choice questions as that takes.
+
+${CARD_FIELDS}
+
+${DISTRACTOR_RULES}
+
+${DECK_FORMAT}`;
+}
+
+function reviewPrompt(course, exam) {
+  return `Make a high-yield review deck for ${course.name}, Exam ${exam.number}${exam.date ? ` (${exam.date})` : ''}. I'm attaching the lecture material this exam covers, and the professor's notes about what matters.
+
+Focus on the high-yield content most likely to be tested. Skip low-yield details, which I'll review separately.
+
+${CARD_FIELDS}
+Set every question's "yield" to "high".
+
+${DISTRACTOR_RULES}
+
+${DECK_FORMAT}`;
+}
+
+function practicePrompt(course, exam) {
+  return `Make a practice exam for ${course.name}, Exam ${exam.number}${exam.date ? ` (${exam.date})` : ''}. I'm attaching the material this exam covers and the professor's specifications.
+
+Write questions at exam level: scenario-based where possible, with close distractors. Match the professor's question types and emphasis.
+
+${CARD_FIELDS}
+Add one more field: "difficulty", a whole number from 1 (easy) to 5 (hardest).
+
+${DISTRACTOR_RULES}
+
+${DECK_FORMAT}`;
+}
+
+function promptFor(kind, id) {
+  if (kind === 'lecture') {
+    const lecture = S.lectures.find((l) => l.id === id);
+    const course = lecture && S.courses.find((c) => c.id === lecture.courseId);
+    return lecture && course ? lecturePrompt(course, lecture) : null;
+  }
+  const exam = examById(id);
+  const course = exam && S.courses.find((c) => c.id === exam.courseId);
+  if (!exam || !course) return null;
+  return kind === 'review' ? reviewPrompt(course, exam) : practicePrompt(course, exam);
+}
+
+async function copyPrompt(kind, id) {
+  const text = kind === 'syllabus' ? SYLLABUS_PROMPT : kind === 'meals' ? MEALS_PROMPT : promptFor(kind, id);
+  if (!text) { alert('Could not build the prompt for this item.'); return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    alert('Prompt copied. Paste it into Claude, attach your material, and save the HTML file it returns.');
+  } catch (e) {
+    // Clipboard blocked: show the text so you can copy it by hand.
+    const w = window.open('', '_blank');
+    if (w) {
+      w.document.write(`<pre style="white-space:pre-wrap;font:14px/1.5 system-ui;padding:20px">${esc(text)}</pre>`);
+      w.document.close();
+    } else {
+      alert('Copy was blocked. Allow pop-ups or copy the prompt from the browser console.');
+      console.log(text);
+    }
+  }
+}
+
+// ---------- import checks ----------
+function parseDeckHTML(text) {
+  const m = text.match(/const all=(\[[\s\S]*?\]);/);
+  if (!m) return { error: 'No "const all=" card list was found in that file. Use the Copy prompt button to make a deck in the right format.' };
+  try {
+    const cards = JSON.parse(m[1]);
+    if (!Array.isArray(cards)) return { error: 'The card list in that file is not a list.' };
+    return { cards };
+  } catch (e) {
+    return { error: 'The card list in that file could not be read: ' + e.message };
+  }
+}
+
+// Blocking problems skip a card. Warnings keep it but are shown in the report.
+function validateCards(cards) {
+  const valid = [];
+  const problems = [];
+  cards.forEach((c, i) => {
+    const n = i + 1;
+    const errs = [];
+    const warns = [];
+    if (!c || typeof c.q !== 'string' || !c.q.trim()) errs.push('missing question text');
+    if (!c || !Array.isArray(c.options) || c.options.length !== 4) errs.push('needs exactly 4 options');
+    else if (c.options.some((o) => typeof o !== 'string' || !o.trim())) errs.push('an option is empty');
+    if (!c || !Number.isInteger(c.answer) || c.answer < 0 || c.answer > 3) errs.push('answer must be 0, 1, 2, or 3');
+    if (c && c.tags !== undefined && !Array.isArray(c.tags)) errs.push('tags must be a list');
+    if (!c || !c.why || !String(c.why).trim()) warns.push('no explanation');
+    if (!c || (c.yield !== 'high' && c.yield !== 'low')) warns.push('no yield tag (treated as high)');
+    if (!c || c.slide === undefined) warns.push('no slide number');
+    if (errs.length) problems.push(`Card ${n}: ${errs.join(', ')} (skipped)`);
+    else {
+      valid.push(c);
+      if (warns.length) problems.push(`Card ${n}: ${warns.join(', ')}`);
+    }
+  });
+  return { valid, problems, skipped: cards.length - valid.length, total: cards.length };
+}
+
+// Shows the report and asks before importing. Returns true to import.
+function confirmImport(report, what) {
+  const shown = report.problems.slice(0, 15).join('\n');
+  const more = report.problems.length > 15 ? `\n…and ${report.problems.length - 15} more` : '';
+  return confirm(
+    `${what}\n\n${report.valid.length} of ${report.total} cards ready` +
+    (report.skipped ? `, ${report.skipped} will be skipped` : '') + '.' +
+    (shown ? `\n\n${shown}${more}` : '\n\nNo problems found.') +
+    '\n\nImport now?'
+  );
+}
+
+function cardsForStorage(valid) {
+  return valid.map((c) => ({
+    q: c.q,
+    options: c.options,
+    answer: c.answer,
+    why: c.why || '',
+    slide: c.slide,
+    yield: c.yield === 'low' ? 'low' : (c.yield === 'high' ? 'high' : undefined),
+    tags: Array.isArray(c.tags) ? c.tags : [],
+    difficulty: c.difficulty
+  }));
+}
+
+async function importLectureDeck(form) {
+  const got = await readFileText(form.file);
+  if (!got) return;
+  const parsed = parseDeckHTML(got.text);
+  if (parsed.error) { alert(parsed.error); return; }
+  const report = validateCards(parsed.cards);
+  if (!report.valid.length) { alert('No cards could be imported.\n\n' + report.problems.slice(0, 10).join('\n')); return; }
+  if (!confirmImport(report, `Import "${fileBase(got.file.name)}"`)) return;
+  S.decks.push({
+    id: uid('d_'),
+    lectureId: form.dataset.lecture,
+    kind: 'lecture',
+    name: fileBase(got.file.name),
+    tier: form.tier.value,
+    cards: cardsForStorage(report.valid)
+  });
+  await commit();
+}
+
+async function importExamDeck(form) {
+  const exam = examById(form.dataset.exam);
+  if (!exam) return;
+  const got = await readFileText(form.file);
+  if (!got) return;
+  const parsed = parseDeckHTML(got.text);
+  if (parsed.error) { alert(parsed.error); return; }
+  const report = validateCards(parsed.cards);
+  if (!report.valid.length) { alert('No cards could be imported.\n\n' + report.problems.slice(0, 10).join('\n')); return; }
+  const kind = form.kind.value === 'exam' ? 'exam' : 'review';
+  const label = kind === 'exam' ? 'practice exam' : 'high-yield review deck';
+  if (!confirmImport(report, `Import this ${label} to Exam ${exam.number}`)) return;
+  S.decks.push({
+    id: uid('d_'),
+    courseId: exam.courseId,
+    examId: exam.id,
+    lectureId: '',
+    kind,
+    name: fileBase(got.file.name),
+    tier: kind === 'exam' ? 'practice' : 'review',
+    cards: cardsForStorage(report.valid)
+  });
+  await commit();
+}
+
+// ---------- syllabus import (JSON file made by an external AI) ----------
+const SYLLABUS_PROMPT = `Read the attached syllabus and return the course schedule as one JSON file, in a single code block, with nothing before or after it.
+
+Format:
+{
+  "app": "dental-study-syllabus",
+  "version": 1,
+  "courses": [
+    {
+      "name": "Course name exactly as the syllabus names it",
+      "cumulative": true or false (true only if the final exam covers the whole course),
+      "lectures": [ { "name": "Lecture title", "unit": "Unit name, or empty", "date": "YYYY-MM-DD" } ],
+      "exams": [ { "number": 1, "date": "YYYY-MM-DD", "coverage": { "rule": "last", "n": 3 } } ],
+      "assignments": [ { "title": "Assignment title", "due": "YYYY-MM-DD", "major": false } ]
+    }
+  ]
+}
+
+Rules:
+- Dates must be YYYY-MM-DD. If a date is not in the syllabus, use an empty string. Never guess a date or invent a lecture, exam, or assignment.
+- Coverage rules for exams:
+  "last" with "n": the exam covers the last n lectures before it (use when the syllabus gives a count).
+  "all": the exam covers every lecture up to its date (use for cumulative exams).
+  "unit" with "unit": "Unit name": the exam covers every lecture in that unit.
+  If the syllabus does not say what an exam covers, use "rule": "".
+- "major": true only for big graded work, such as a major project or a midterm worth a large share of the grade. Otherwise false.
+- Keep names exactly as written in the syllabus so they match the app.`;
+
+const COVERAGE_RULES = ['last', 'all', 'unit', ''];
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+let PENDING_SYLLABUS = null; // {fileName, items, problems}, in memory until applied or cancelled
+
+function validDate(s) { return ISO_DATE.test(s) && ymd(parseYmd(s)) === s; }
+function lowKey(s) { return String(s || '').trim().toLowerCase(); }
+
+function parseSyllabus(text) {
+  let data;
+  try {
+    data = JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+  } catch (e) {
+    return { error: 'This file is not valid JSON. Ask the AI to return only the JSON, and save it as a .json file.' };
+  }
+  if (!data || data.app !== 'dental-study-syllabus' || !Array.isArray(data.courses)) {
+    return { error: 'This is not a syllabus file from the Copy prompt button. It needs "app": "dental-study-syllabus" and a "courses" list.' };
+  }
+  return { data };
+}
+
+// Builds the preview. Nothing is changed here. Each item has an apply() that runs only if approved.
+// Protected: grades, difficulty, notes, shared, lecture progress, deck links, and assignment done/major
+// status are never touched. Items in the app but missing from the file are listed as "kept", never deleted.
+function planSyllabus(data) {
+  const items = [];
+  const problems = [];
+  const seenCourses = new Set();
+
+  data.courses.forEach((fc, ci) => {
+    const cname = String(fc.name || '').trim();
+    if (!cname) { problems.push(`Course ${ci + 1} has no name. Skipped.`); return; }
+    if (seenCourses.has(lowKey(cname))) { problems.push(`"${cname}" appears twice. Skipped the second copy.`); return; }
+    seenCourses.add(lowKey(cname));
+    const cumulative = !!fc.cumulative;
+    const course = S.courses.find((c) => lowKey(c.name) === lowKey(cname));
+    const cid = course ? course.id : null;
+
+    if (!course) {
+      items.push({ type: 'add', text: `Course: ${cname}`, courseAdd: cname, apply: () => resolveCourse(cname, cumulative) });
+    } else if (!!course.cumulative !== cumulative) {
+      items.push({ type: 'change', text: `${cname}: cumulative final ${cumulative ? 'yes' : 'no'} (was ${course.cumulative ? 'yes' : 'no'})`, apply: () => { resolveCourse(cname, cumulative).cumulative = cumulative; } });
+    }
+
+    // Lectures
+    const seenLec = new Set();
+    const fileLecNames = new Set();
+    (fc.lectures || []).forEach((fl) => {
+      const lname = String(fl.name || '').trim();
+      if (!lname) { problems.push(`A lecture in "${cname}" has no name. Skipped.`); return; }
+      if (fl.date && !validDate(fl.date)) { problems.push(`"${lname}" in ${cname}: date "${fl.date}" is not YYYY-MM-DD. Skipped.`); return; }
+      if (seenLec.has(lowKey(lname))) { problems.push(`"${lname}" appears twice in ${cname}. Skipped the second copy.`); return; }
+      seenLec.add(lowKey(lname));
+      fileLecNames.add(lowKey(lname));
+      const unit = String(fl.unit || '').trim();
+      const date = fl.date || '';
+      const lec = cid && S.lectures.find((l) => l.courseId === cid && lowKey(l.name) === lowKey(lname));
+      if (!lec) {
+        items.push({ type: 'add', text: `Lecture: ${lname} (${cname})${date ? ', ' + fmtDate(date) : ''}`, needsCourse: cid ? null : cname,
+          apply: () => { S.lectures.push({ id: uid('l_'), courseId: resolveCourse(cname, cumulative).id, name: lname, unit, date }); } });
+        return;
+      }
+      // Blank fields in the file do not erase what the app already has.
+      const changes = [];
+      if (unit && unit !== (lec.unit || '')) changes.push(`unit ${lec.unit || 'none'} → ${unit}`);
+      if (date && date !== (lec.date || '')) changes.push(`date ${lec.date || 'none'} → ${date}`);
+      if (changes.length) {
+        const id = lec.id;
+        items.push({ type: 'change', text: `Lecture ${lname} (${cname}): ${changes.join('; ')}`,
+          apply: () => { const l = S.lectures.find((x) => x.id === id); if (!l) return; if (unit) l.unit = unit; if (date) l.date = date; } });
+      }
+    });
+    if (cid) {
+      S.lectures.filter((l) => l.courseId === cid && !fileLecNames.has(lowKey(l.name)))
+        .forEach((l) => items.push({ type: 'missing', text: `lecture ${l.name} (${cname})` }));
+    }
+
+    // Exams
+    const seenExam = new Set();
+    const fileExamNums = new Set();
+    (fc.exams || []).forEach((fe) => {
+      const num = Number(fe.number) || 0;
+      const label = `Exam ${num || '?'} (${cname})`;
+      if (!num) { problems.push(`An exam in "${cname}" has no number. Skipped.`); return; }
+      if (!validDate(fe.date || '')) { problems.push(`${label}: date is missing or not YYYY-MM-DD. Skipped.`); return; }
+      if (seenExam.has(num)) { problems.push(`${label} appears twice. Skipped the second copy.`); return; }
+      seenExam.add(num);
+      fileExamNums.add(num);
+      const date = fe.date;
+      let rule = fe.coverage && typeof fe.coverage.rule === 'string' ? fe.coverage.rule : '';
+      if (!COVERAGE_RULES.includes(rule)) { problems.push(`${label}: coverage rule "${rule}" is not recognized. Coverage left unset.`); rule = ''; }
+      const n = rule === 'last' ? (Number(fe.coverage.n) || 0) : 0;
+      if (rule === 'last' && !n) { problems.push(`${label}: "last" needs a number n. Coverage left unset.`); rule = ''; }
+      const unit = rule === 'unit' ? String(fe.coverage.unit || '').trim() : '';
+      if (rule === 'unit' && !unit) { problems.push(`${label}: "unit" needs a unit name. Coverage left unset.`); rule = ''; }
+      const ex = cid && S.exams.find((x) => x.courseId === cid && Number(x.number) === num);
+      if (!ex) {
+        items.push({ type: 'add', text: `${label} on ${fmtDate(date)}${rule ? '' : ' (coverage not set yet)'}`, needsCourse: cid ? null : cname,
+          apply: () => {
+            S.exams.push({ id: uid('x_'), courseId: resolveCourse(cname, cumulative).id, number: num, date, grade: '', difficulty: 3, notes: '', shared: false,
+              coverage: { rule, n: n || undefined, unit: unit || undefined, manual: {} } });
+          } });
+        return;
+      }
+      // An empty rule in the file keeps the app's current coverage.
+      const newRule = rule || ex.coverage?.rule || '';
+      const newN = newRule === 'last' ? (rule ? n : ex.coverage?.n) : undefined;
+      const newUnit = newRule === 'unit' ? (rule ? unit : ex.coverage?.unit) : undefined;
+      const changes = [];
+      if (date !== ex.date) changes.push(`date ${ex.date} → ${date}`);
+      if (rule && (rule !== (ex.coverage?.rule || '') || n !== (ex.coverage?.n || 0) || unit !== (ex.coverage?.unit || ''))) changes.push('coverage updated');
+      if (changes.length) {
+        const id = ex.id;
+        items.push({ type: 'change', text: `${label}: ${changes.join('; ')}`,
+          apply: () => {
+            const x = S.exams.find((y) => y.id === id); if (!x) return;
+            x.date = date;
+            if (rule) {
+              const sameRule = (x.coverage?.rule || '') === newRule;
+              // Changing the rule clears manual ticks, as the coverage screen already does.
+              x.coverage = { rule: newRule, n: newN, unit: newUnit, manual: sameRule ? (x.coverage?.manual || {}) : {} };
+            }
+          } });
+      }
+    });
+    if (cid) {
+      S.exams.filter((x) => x.courseId === cid && !fileExamNums.has(Number(x.number)))
+        .forEach((x) => items.push({ type: 'missing', text: `Exam ${x.number} (${cname})` }));
+    }
+
+    // Assignments
+    const seenAs = new Set();
+    const fileAsNames = new Set();
+    (fc.assignments || []).forEach((fa) => {
+      const title = String(fa.title || '').trim();
+      if (!title) { problems.push(`An assignment in "${cname}" has no title. Skipped.`); return; }
+      if (!validDate(fa.due || '')) { problems.push(`"${title}" in ${cname}: due date is missing or not YYYY-MM-DD. Skipped.`); return; }
+      if (seenAs.has(lowKey(title))) { problems.push(`"${title}" appears twice in ${cname}. Skipped the second copy.`); return; }
+      seenAs.add(lowKey(title));
+      fileAsNames.add(lowKey(title));
+      const due = fa.due;
+      const major = !!fa.major;
+      const as = cid && S.assignments.find((a) => a.courseId === cid && lowKey(a.title) === lowKey(title));
+      if (!as) {
+        items.push({ type: 'add', text: `Assignment: ${title} (${cname}), due ${fmtDate(due)}${major ? ', major' : ''}`, needsCourse: cid ? null : cname,
+          apply: () => { S.assignments.push({ id: uid('a_'), title, courseId: resolveCourse(cname, cumulative).id, due, done: false, major }); } });
+        return;
+      }
+      if (as.due !== due || !!as.major !== major) {
+        const id = as.id;
+        items.push({ type: 'change', text: `Assignment ${title} (${cname}): due ${as.due} → ${due}${!!as.major !== major ? `, major ${major ? 'yes' : 'no'}` : ''}`,
+          apply: () => { const a = S.assignments.find((x) => x.id === id); if (a) { a.due = due; a.major = major; } } });
+      }
+    });
+    if (cid) {
+      S.assignments.filter((a) => a.courseId === cid && !a.done && !fileAsNames.has(lowKey(a.title)))
+        .forEach((a) => items.push({ type: 'missing', text: `assignment ${a.title} (${cname})` }));
+    }
+  });
+
+  return { items, problems };
+}
+
+// Finds the course by name, or creates it. Used when a planned item needs a course.
+function resolveCourse(name, cumulative) {
+  let c = S.courses.find((x) => lowKey(x.name) === lowKey(name));
+  if (!c) {
+    c = { id: uid('c_'), name, color: '#5E8C74', cumulative: !!cumulative };
+    S.courses.push(c);
+  }
+  return c;
+}
+
+function syllabusPreviewHTML() {
+  const p = PENDING_SYLLABUS;
+  if (!p) return '';
+  const rows = p.items.map((it, i) => it.type === 'missing'
+    ? `<li class="meta">Not in the new file, kept: ${esc(it.text)}</li>`
+    : `<li><label><input type="checkbox" name="pick" value="${i}" checked> <strong>${it.type === 'add' ? 'Add' : 'Change'}</strong> ${esc(it.text)}</label></li>`).join('');
+  const probs = p.problems.length ? `<div class="alert"><strong>Skipped:</strong><ul>${p.problems.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  return `<section class="glass"><h3>Syllabus preview <span class="meta">${esc(p.fileName)}</span></h3>
+    <form data-form="applySyllabus" class="form">
+      ${probs}
+      <ul>${rows || '<li>Nothing new or changed.</li>'}</ul>
+      <p class="meta">Checked items will be applied. Grades, notes, progress, and completed assignments are never changed. Missing items are kept.</p>
+      <button>Apply checked</button>
+      <button type="button" class="ghost" data-act="cancelSyllabus">Cancel</button>
+    </form>
+  </section>`;
+}
+
+async function importSyllabus(form) {
+  const got = await readFileText(form.file);
+  if (!got) return;
+  const parsed = parseSyllabus(got.text);
+  if (parsed.error) { alert(parsed.error); return; }
+  const plan = planSyllabus(parsed.data);
+  if (!plan.items.length && !plan.problems.length) { alert('Nothing to import. The file matches what is already in the app.'); return; }
+  PENDING_SYLLABUS = { fileName: got.file.name, items: plan.items, problems: plan.problems };
+  render();
+}
+
+async function applySyllabus(form) {
+  const p = PENDING_SYLLABUS;
+  if (!p) return;
+  const picked = new Set([...form.querySelectorAll('input[name=pick]:checked')].map((i) => Number(i.value)));
+  // A new course that was unchecked also skips its new children.
+  const skippedCourses = new Set(p.items.filter((it, i) => it.courseAdd && !picked.has(i)).map((it) => lowKey(it.courseAdd)));
+  p.items.forEach((it, i) => {
+    if (!picked.has(i) || !it.apply) return;
+    if (it.needsCourse && skippedCourses.has(lowKey(it.needsCourse))) return;
+    it.apply();
+  });
+  PENDING_SYLLABUS = null;
+  await commit();
+}
+
+</script>
+<script>
+// Home: chores (customizable, missed ones asked first) and the meal plan (JSON from an external AI).
+// Chores and meals also show on the Week schedule. Chores can be dragged to another day there.
+// Lives under Life, not on Today or Week, because those screens can be seen by classmates.
+// Depends on app.js helpers and imports.js (lowKey, validDate).
+
+const MEAL_SLOTS = ['breakfast', 'lunch', 'dinner', 'snack'];
+const CHORE_BACK_DAYS = 14;   // missed chores are asked about for this many days back
+const CHORE_AHEAD_DAYS = 13;  // upcoming chores shown for this many days ahead
+
+const MEALS_PROMPT = `Read the attached meal plan (or recipe list) and return it as one JSON file, in a single code block, with nothing before or after it.
+
+Format:
+{
+  "app": "dental-study-meals",
+  "version": 1,
+  "meals": [
+    { "date": "YYYY-MM-DD", "meal": "breakfast", "name": "Meal name", "ingredients": ["2 eggs", "spinach"] }
+  ]
+}
+
+Rules:
+- One object per meal. "meal" must be breakfast, lunch, dinner, or snack.
+- Dates must be YYYY-MM-DD. If a meal has no date in the plan, leave it out.
+- Each ingredient is one short shopping-list item, with an amount when the plan gives one.
+- Do not invent meals or ingredients.`;
+
+// Occurrence dates for one chore between from and to (inclusive), plus any days it was moved to.
+function choreDates(ch, from, to) {
+  const set = new Set();
+  const start = ch.start || todayStr();
+  if (ch.freq === 'monthly') {
+    let d = new Date(parseYmd(from).getFullYear(), parseYmd(from).getMonth(), 1);
+    const end = parseYmd(to);
+    while (d <= end) {
+      const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      const s = ymd(new Date(d.getFullYear(), d.getMonth(), Math.min(ch.dayOfMonth || 1, last)));
+      if (s >= start && s >= from && s <= to) set.add(s);
+      d = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+    }
+  } else {
+    const every = Math.max(1, ch.every || 7);
+    let s = start;
+    if (s < from) s = addDays(start, Math.ceil(daysBetween(start, from) / every) * every);
+    for (; s <= to; s = addDays(s, every)) set.add(s);
+  }
+  (ch.moves || []).forEach((m) => { if (m >= from && m <= to) set.add(m); });
+  return [...set].sort();
+}
+
+function choreOccurrences() {
+  const t = todayStr();
+  const from = addDays(t, -CHORE_BACK_DAYS);
+  const to = addDays(t, CHORE_AHEAD_DAYS);
+  const out = [];
+  S.chores.forEach((ch) => {
+    choreDates(ch, from, to).forEach((date) => {
+      const state = (ch.log || {})[date];
+      out.push({ ch, date, state, missed: date < t && !state });
+    });
+  });
+  return out;
+}
+
+function freqLabel(ch) {
+  return ch.freq === 'monthly' ? `monthly on day ${ch.dayOfMonth || 1}` : `every ${ch.every || 7} days`;
+}
+
+function choreFields(ch = {}) {
+  const freq = ch.freq || 'days';
+  return `<input name="name" placeholder="Chore name" value="${esc(ch.name || '')}" required>
+    <select name="freq">
+      <option value="days" ${freq === 'days' ? 'selected' : ''}>Every N days</option>
+      <option value="monthly" ${freq === 'monthly' ? 'selected' : ''}>Monthly on a day</option>
+    </select>
+    <label>Every <input type="number" name="every" min="1" max="365" value="${ch.every || 7}" style="width:80px"> days</label>
+    <label>Day of month <input type="number" name="dayOfMonth" min="1" max="31" value="${ch.dayOfMonth || 1}" style="width:80px"></label>
+    <label>Starts <input type="date" name="start" value="${esc(ch.start || todayStr())}" required></label>`;
+}
+
+function viewHome() {
+  const t = todayStr();
+  const occ = choreOccurrences();
+  const missed = occ.filter((o) => o.missed).sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = occ.filter((o) => o.date >= t).sort((a, b) => a.date.localeCompare(b.date) || a.ch.name.localeCompare(b.ch.name));
+
+  const byDay = {};
+  upcoming.forEach((o) => { (byDay[o.date] = byDay[o.date] || []).push(o); });
+  const dayBlocks = Object.keys(byDay).sort().map((d) => `
+    <div class="row"><strong>${fmtDate(d)}</strong></div>
+    ${byDay[d].map((o) => `<label class="row"><input type="checkbox" data-change="choreDone" data-id="${o.ch.id}" data-date="${d}" ${o.state === 'done' ? 'checked' : ''}> ${esc(o.ch.name)}</label>`).join('')}`).join('');
+
+  const missedRows = missed.map((o) => `
+    <div class="row">
+      <span>${esc(o.ch.name)} <span class="meta">was due ${fmtDate(o.date)}</span></span>
+      <button class="ghost" data-act="choreMiss" data-id="${o.ch.id}" data-date="${o.date}" data-choice="done">Done</button>
+      <button class="ghost" data-act="choreMiss" data-id="${o.ch.id}" data-date="${o.date}" data-choice="move">Move to tomorrow</button>
+      <button class="ghost" data-act="choreMiss" data-id="${o.ch.id}" data-date="${o.date}" data-choice="skip">Skip</button>
+    </div>`).join('');
+
+  const weekDays = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(t, i));
+  const mealRows = weekDays.map((d) => {
+    const ms = S.meals.filter((m) => m.date === d).sort((a, b) => MEAL_SLOTS.indexOf(a.meal) - MEAL_SLOTS.indexOf(b.meal));
+    return `<div class="row"><strong>${fmtDate(d)}</strong></div>` +
+      (ms.map((m) => `<div class="row"><span>${esc(m.meal)}: ${esc(m.name)}</span><button class="x" data-act="del" data-kind="meal" data-id="${m.id}">×</button></div>`).join('') ||
+        '<p class="meta">Nothing planned.</p>');
+  }).join('');
+
+
+  const choreEdits = S.chores.map((ch) => `
+    <details class="form"><summary>${esc(ch.name)} <span class="meta">${freqLabel(ch)}</span></summary>
+      <form data-form="editChore" data-id="${ch.id}" class="form">
+        ${choreFields(ch)}
+        <button class="ghost">Save</button>
+        <button class="x" type="button" data-act="del" data-kind="chore" data-id="${ch.id}">Delete chore</button>
+      </form>
+    </details>`).join('');
+
+  return `
+    <header class="head"><h1>Home</h1><div class="date">Chores and meal plan. Kept off the Today screen. Chores and meals also show on the Week schedule.</div></header>
+    ${missed.length ? `<section class="glass"><h3>Missed chores <span class="meta">Choose what to do with each</span></h3>${missedRows}</section>` : ''}
+    <section class="glass"><h3>Chores, next two weeks</h3>
+      ${dayBlocks || '<p class="empty">No chores yet. Add them below.</p>'}
+    </section>
+    <section class="glass"><h3>Manage chores</h3>
+      ${choreEdits || '<p class="empty">No chores yet.</p>'}
+      ${S.chores.length ? '' : '<button class="ghost" data-act="starterChores">Add starter chores (groceries, laundry and sheets, quick clean, bills)</button>'}
+      <form data-form="addChore" class="form">${choreFields()}<button>Add chore</button></form>
+      <p class="meta">"Every N days" uses the number box. "Monthly" uses the day of month. Changing a start date moves the schedule.</p>
+    </section>
+    <section class="glass"><h3>Meal plan, next 7 days</h3>${mealRows}
+      <form data-form="importMeals" class="form">
+        <input type="file" name="file" accept=".json,application/json" required>
+        <button class="ghost">Import meal plan</button>
+        <button class="ghost" type="button" data-act="copyPrompt" data-kind="meals">Copy prompt</button>
+      </form>
+      <p class="meta">A meal plan file replaces meals in the same day and slot. Other meals stay.</p>
+      <form data-form="addMeal" class="form">
+        <input type="date" name="date" value="${t}" required>
+        <select name="meal">${MEAL_SLOTS.map((s) => `<option value="${s}">${s}</option>`).join('')}</select>
+        <input name="name" placeholder="Meal" required>
+        <input name="ingredients" placeholder="Ingredients, separated by commas">
+        <button>Add meal</button>
+      </form>
+    </section>
+`;
+}
+
+function choreFromForm(f) {
+  const v = (n) => f.elements[n]?.value?.trim() ?? '';
+  const start = v('start');
+  if (!validDate(start)) { alert('Pick a valid start date.'); return null; }
+  return {
+    name: v('name'),
+    freq: v('freq') === 'monthly' ? 'monthly' : 'days',
+    every: Math.min(365, Math.max(1, Number(v('every')) || 7)),
+    dayOfMonth: Math.min(31, Math.max(1, Number(v('dayOfMonth')) || 1)),
+    start
+  };
+}
+
+function addChore(f) {
+  const data = choreFromForm(f);
+  if (!data) return false;
+  S.chores.push({ id: uid('ch_'), ...data, log: {}, moves: [] });
+  return true;
+}
+
+function editChore(f) {
+  const data = choreFromForm(f);
+  const ch = S.chores.find((c) => c.id === f.dataset.id);
+  if (!data || !ch) return false;
+  Object.assign(ch, data);
+  return true;
+}
+
+function addStarterChores() {
+  const starters = [
+    { name: 'Groceries', freq: 'days', every: 7, dayOfMonth: 1 },
+    { name: 'Laundry and sheets', freq: 'days', every: 14, dayOfMonth: 1 },
+    { name: 'Quick clean', freq: 'days', every: 7, dayOfMonth: 1 },
+    { name: 'Bills', freq: 'monthly', every: 30, dayOfMonth: 1 }
+  ];
+  starters.forEach((s) => {
+    if (!S.chores.some((c) => lowKey(c.name) === lowKey(s.name))) {
+      S.chores.push({ id: uid('ch_'), ...s, start: todayStr(), log: {}, moves: [] });
+    }
+  });
+}
+
+// Answer for a missed chore. "Move" puts it on tomorrow and leaves the original marked as moved.
+function answerMissedChore(el) {
+  const ch = S.chores.find((c) => c.id === el.dataset.id);
+  if (!ch) return;
+  const date = el.dataset.date;
+  ch.log = ch.log || {};
+  ch.moves = ch.moves || [];
+  const choice = el.dataset.choice;
+  if (choice === 'move') {
+    const to = addDays(todayStr(), 1);
+    ch.log[date] = 'moved';
+    if (!ch.moves.includes(to)) ch.moves.push(to);
+  } else {
+    ch.log[date] = choice === 'done' ? 'done' : 'skipped';
+  }
+}
+
+function setChoreDone(id, date, done) {
+  const ch = S.chores.find((c) => c.id === id);
+  if (!ch) return;
+  ch.log = ch.log || {};
+  if (done) ch.log[date] = 'done';
+  else delete ch.log[date];
+}
+
+function addMealFromForm(f) {
+  const v = (n) => f.elements[n]?.value?.trim() ?? '';
+  if (!validDate(v('date'))) { alert('Pick a valid date.'); return false; }
+  S.meals.push({
+    id: uid('m_'),
+    date: v('date'),
+    meal: MEAL_SLOTS.includes(v('meal')) ? v('meal') : 'dinner',
+    name: v('name'),
+    ingredients: v('ingredients').split(',').map((x) => x.trim()).filter(Boolean)
+  });
+  return true;
+}
+
+async function importMeals(form) {
+  const got = await readFileText(form.file);
+  if (!got) return;
+  let data;
+  try {
+    data = JSON.parse(got.text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+  } catch (e) {
+    alert('This file is not valid JSON. Ask the AI to return only the JSON, and save it as a .json file.');
+    return;
+  }
+  if (!data || data.app !== 'dental-study-meals' || !Array.isArray(data.meals)) {
+    alert('This is not a meal plan file from the Copy prompt button. It needs "app": "dental-study-meals" and a "meals" list.');
+    return;
+  }
+  const problems = [];
+  const incoming = [];
+  data.meals.forEach((m, i) => {
+    const date = m.date || '';
+    const meal = lowKey(m.meal);
+    const name = String(m.name || '').trim();
+    if (!validDate(date)) problems.push(`Meal ${i + 1}: date is missing or not YYYY-MM-DD.`);
+    else if (!MEAL_SLOTS.includes(meal)) problems.push(`Meal ${i + 1}: meal must be breakfast, lunch, dinner, or snack.`);
+    else if (!name) problems.push(`Meal ${i + 1}: name is missing.`);
+    else incoming.push({
+      id: uid('m_'), date, meal, name,
+      ingredients: (Array.isArray(m.ingredients) ? m.ingredients : []).map((x) => String(x).trim()).filter(Boolean)
+    });
+  });
+  if (!incoming.length) { alert('No meals could be imported.\n\n' + problems.slice(0, 10).join('\n')); return; }
+  const replaces = incoming.filter((n) => S.meals.some((o) => o.date === n.date && o.meal === n.meal)).length;
+  const msg = `Import ${incoming.length} meal${incoming.length === 1 ? '' : 's'}? ${replaces} will replace existing meals in the same day and slot.` +
+    (problems.length ? `\n\nSkipped ${problems.length}:\n${problems.slice(0, 10).join('\n')}` : '');
+  if (!confirm(msg)) return;
+  S.meals = S.meals.filter((o) => !incoming.some((n) => n.date === o.date && n.meal === o.meal)).concat(incoming);
+  await commit();
+}
+
+
+// Chore chips for one day on the Week schedule. Moved and skipped occurrences are hidden from their old day.
+function choreChipsHTML(d) {
+  return S.chores.filter((ch) => choreDates(ch, d, d).length).map((ch) => {
+    const st = (ch.log || {})[d];
+    if (st === 'moved' || st === 'skipped') return '';
+    const done = st === 'done';
+    const drag = done ? '' : ` draggable="true" data-drag="chore:${ch.id}:${d}"`;
+    return `<div class="chip t-chore ${done ? 'done' : ''}"${drag}><label><input type="checkbox" data-change="choreDone" data-id="${ch.id}" data-date="${d}" ${done ? 'checked' : ''}> ${esc(ch.name)}</label></div>`;
+  }).join('');
+}
+
+// Moves one chore occurrence to another day. The original day is marked moved and stays out of the way.
+function moveChoreOccurrence(id, from, to) {
+  const ch = S.chores.find((c) => c.id === id);
+  if (!ch || from === to) return;
+  ch.log = ch.log || {};
+  ch.moves = ch.moves || [];
+  ch.log[from] = 'moved';
+  if (!ch.moves.includes(to)) ch.moves.push(to);
+}
+
+</script>
+<script>
+// Dashboard: streak and calendar, retention over time, 30-day review forecast, exam practice scores by topic,
+// per-deck stats, and lecture progress. Study data only. No grades or private notes.
+// Depends on app.js helpers, study.js (cardKey, cardPolicy, findDeck) and exams.js.
+
+const DASH_MASTERED_DAYS = 21; // a card counts as mastered when its next review is this many days away
+
+// True / false for a recall outcome, or undefined when nothing was recorded.
+function reviewOutcome(e) {
+  if (typeof e.grade === 'number') return e.grade >= 2; // Anki: Hard, Good, Easy count as recalled; Quizlet: correct = 3
+  if (typeof e.correct === 'boolean') return e.correct;
+  return undefined;
+}
+
+function studyStreaks() {
+  const days = new Set(S.reviewLog.map((r) => r.date));
+  const sorted = [...days].sort();
+  let longest = 0;
+  let run = 0;
+  let prev = null;
+  sorted.forEach((d) => {
+    run = prev && daysBetween(prev, d) === 1 ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    prev = d;
+  });
+  // Today counts once you study; until then the streak runs from yesterday.
+  let cur = 0;
+  let d = days.has(todayStr()) ? todayStr() : addDays(todayStr(), -1);
+  while (days.has(d)) { cur++; d = addDays(d, -1); }
+  return { cur, longest, days };
+}
+
+function heatmapHTML(days) {
+  const t = todayStr();
+  const start = addDays(weekStart(t), -7 * 11); // 12 weeks, Monday-first
+  const counts = {};
+  S.reviewLog.forEach((r) => { counts[r.date] = (counts[r.date] || 0) + 1; });
+  const cols = [...Array(12)].map((_, w) => {
+    const cells = [...Array(7)].map((__, i) => {
+      const d = addDays(start, w * 7 + i);
+      if (d > t) return '<div class="hcell" style="background:transparent"></div>';
+      const n = counts[d] || 0;
+      const shade = n === 0 ? 'var(--line, #e7dfd6)' : n < 20 ? '#B9D2C4' : n < 60 ? '#8DB39D' : '#5E8C74';
+      return `<div class="hcell" title="${fmtDate(d)}: ${n} review${n === 1 ? '' : 's'}" style="background:${shade}"></div>`;
+    }).join('');
+    return `<div class="hcol">${cells}</div>`;
+  }).join('');
+  return `<div class="heatgrid">${cols}</div>`;
+}
+
+function retentionHTML() {
+  const t = todayStr();
+  const target = Math.round(S.settings.retention * 100);
+  const weeks = [...Array(8)].map((_, i) => addDays(weekStart(t), -7 * (7 - i)));
+  const bars = weeks.map((ws) => {
+    const we = addDays(ws, 6);
+    const outs = S.reviewLog.filter((r) => r.date >= ws && r.date <= we).map(reviewOutcome).filter((x) => x !== undefined);
+    const pct = outs.length ? Math.round((outs.filter(Boolean).length / outs.length) * 100) : null;
+    return `<div class="rbar"><div class="rfill" style="height:${pct === null ? 0 : pct}%"></div><span class="meta">${pct === null ? '–' : pct + '%'}</span><small>${fmtDate(ws)}</small></div>`;
+  }).join('');
+  return `<div class="rchart" style="--target:${target}%">${bars}</div>
+    <p class="meta">Bars: share of reviews you recalled each week. Dashed line: your target of ${target}%.</p>`;
+}
+
+function forecastCounts() {
+  const t = todayStr();
+  const end = addDays(t, 29);
+  const counts = {};
+  for (let i = 0; i < 30; i++) counts[addDays(t, i)] = 0;
+  S.decks.forEach((deck) => {
+    deck.cards.forEach((card, idx) => {
+      const st = S.cards[cardKey(deck.id, idx)];
+      if (!st || cardPolicy(deck, card).hidden) return;
+      const day = st.due < t ? t : st.due;
+      if (day <= end) counts[day]++;
+    });
+  });
+  return counts;
+}
+
+function forecastHTML() {
+  const counts = forecastCounts();
+  const days = Object.keys(counts).sort();
+  const max = Math.max(1, ...days.map((d) => counts[d]));
+  const bars = days.map((d) => `<div class="fbar" title="${fmtDate(d)}: ${counts[d]} due"><div class="ffill" style="height:${Math.round((counts[d] / max) * 100)}%"></div><small>${parseYmd(d).getDate()}</small></div>`).join('');
+  const total = days.reduce((n, d) => n + counts[d], 0);
+  return `<div class="fchart">${bars}</div>
+    <p class="meta">${total} review${total === 1 ? '' : 's'} due in the next 30 days. Overdue cards are counted on today.</p>`;
+}
+
+function examScoresHTML() {
+  const exams = [...S.exams].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  if (!exams.length) return empty('No exams yet.');
+  return exams.map((x) => {
+    const decks = S.decks.filter((d) => d.examId === x.id && d.kind === 'exam');
+    const keys = new Set(decks.map((d) => d.id + ':'));
+    const first = S.reviewLog.filter((r) => r.round === 1 && [...keys].some((k) => r.key.startsWith(k)));
+    const outs = first.map((r) => ({ ok: reviewOutcome(r), r })).filter((o) => o.ok !== undefined);
+    if (!outs.length) {
+      return `<div class="row"><span>Exam ${x.number} · ${esc(courseName(x.courseId))}</span><span class="meta">No practice answers yet</span></div>`;
+    }
+    const pct = Math.round((outs.filter((o) => o.ok).length / outs.length) * 100);
+    // Topic breakdown uses each card's tags. Shows topics with at least 3 first-try answers, weakest first.
+    const byTag = {};
+    outs.forEach(({ ok, r }) => {
+      const [deckId, idxStr] = r.key.split(':');
+      const deck = findDeck(deckId);
+      const card = deck && deck.cards[Number(idxStr)];
+      ((card && card.tags) || []).forEach((tag) => {
+        byTag[tag] = byTag[tag] || { right: 0, n: 0 };
+        byTag[tag].n++;
+        if (ok) byTag[tag].right++;
+      });
+    });
+    const topics = Object.entries(byTag).filter(([, v]) => v.n >= 3)
+      .map(([tag, v]) => ({ tag, pct: Math.round((v.right / v.n) * 100), n: v.n }))
+      .sort((a, b) => a.pct - b.pct).slice(0, 8);
+    return `<div class="dash-exam">
+      <div class="row"><strong>Exam ${x.number} · ${esc(courseName(x.courseId))}</strong><span>${pct}% first try <span class="meta">(${outs.length} answers)</span></span></div>
+      ${topics.length ? topics.map((t) => `<div class="row"><span>${esc(t.tag)}</span><span class="meta">${t.pct}% · ${t.n} answers</span></div>`).join('') : '<p class="meta">Topic breakdown appears after 3 answers on a topic.</p>'}
+    </div>`;
+  }).join('');
+}
+
+function deckStatsHTML() {
+  const t = todayStr();
+  const mastered = addDays(t, DASH_MASTERED_DAYS);
+  if (!S.decks.length) return empty('No decks yet.');
+  const rows = S.decks.map((deck) => {
+    let seen = 0;
+    let mast = 0;
+    deck.cards.forEach((card, idx) => {
+      const st = S.cards[cardKey(deck.id, idx)];
+      if (!st) return;
+      seen++;
+      if (st.due >= mastered) mast++;
+    });
+    const where = deck.kind === 'exam' ? 'practice exam' : deck.kind === 'review' ? 'review deck' : lectureName(deck.lectureId) || 'lecture deck';
+    return `<tr><td>${esc(deck.name)}<div class="meta">${esc(courseName(deck.courseId || (findLectureCourse(deck.lectureId) || '')))} · ${esc(where)}</div></td>
+      <td>${deck.cards.length}</td><td>${seen}</td><td>${mast}</td></tr>`;
+  }).join('');
+  return `<div class="tablewrap"><table class="habits">
+    <thead><tr><th>Deck</th><th>Cards</th><th>Started</th><th>Mastered</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <p class="meta">Mastered: the next review is at least ${DASH_MASTERED_DAYS} days away. Time spent is not tracked yet.</p>`;
+}
+
+function findLectureCourse(lectureId) {
+  const l = S.lectures.find((x) => x.id === lectureId);
+  return l ? l.courseId : null;
+}
+
+function progressHTML() {
+  if (!S.courses.length) return empty('No courses yet.');
+  return activeCourses().map((c) => {
+    const lecs = S.lectures.filter((l) => l.courseId === c.id);
+    const n = lecs.length;
+    const count = (fn) => lecs.filter(fn).length;
+    const gen = count((l) => S.decks.some((d) => d.lectureId === l.id));
+    const first = count((l) => (l.progress || {}).firstPass);
+    const second = count((l) => (l.progress || {}).secondPass);
+    const anki = count((l) => (l.progress || {}).ankiDone);
+    const bar = (v) => `<div class="prog-bar"><div style="width:${n ? Math.round((v / n) * 100) : 0}%"></div></div>`;
+    if (!n) return `<div class="row"><strong>${esc(c.name)}</strong><span class="meta">No lectures yet</span></div>`;
+    return `<div class="dash-course"><strong>${esc(c.name)}</strong>
+      <div class="meta">Cards made ${gen}/${n} · First pass ${first}/${n} · Second pass ${second}/${n} · Anki done ${anki}/${n}</div>
+      ${bar(gen)}${bar(first)}</div>`;
+  }).join('');
+}
+
+function viewDashboard() {
+  const { cur, longest, days } = studyStreaks();
+  const reviewsToday = S.reviewLog.filter((r) => r.date === todayStr()).length;
+  return `
+    <header class="head"><h1>Dashboard</h1><div class="date">Study stats only. Grades and private notes are not shown here.</div></header>
+    <section class="glass"><h3>Streak</h3>
+      <div class="row"><span><strong>${cur}</strong> day${cur === 1 ? '' : 's'} in a row</span><span class="meta">Longest: ${longest} · Reviews today: ${reviewsToday}</span></div>
+      ${heatmapHTML(days)}
+    </section>
+    <section class="glass"><h3>Retention over time</h3>${retentionHTML()}</section>
+    <section class="glass"><h3>Review forecast, next 30 days</h3>${forecastHTML()}</section>
+    <section class="glass"><h3>Practice exam scores</h3>${examScoresHTML()}</section>
+    <section class="glass"><h3>Per-deck stats</h3>${deckStatsHTML()}</section>
+    <section class="glass"><h3>Semester progress</h3>${progressHTML()}</section>`;
+}
+
+</script>
+<script>
+// Exam prep suggestions. Suggestions come from the lecture schedule and the exam dates.
+// Nothing is added to the Week schedule until you accept it. Rejected suggestions are not offered again.
+//
+// Rules:
+// - First pass: each covered lecture gets a block on its own lecture date (if that date is still ahead and not marked done).
+// - Practice exam: 3 days before each exam.
+// - High-yield review: non-cumulative exams get it 7, 21, and 35 days after; cumulative exams get it 7 days before.
+// - Anki reviews: one block per day from today until the last upcoming exam (not counting the exam day).
+
+const PRACTICE_DAYS_BEFORE = 3;
+const CUMULATIVE_REVIEW_DAYS_BEFORE = 7;
+const NORMAL_REVIEW_DAYS_AFTER = [7, 21, 35];
+
+function prepCandidates() {
+  const t = todayStr();
+  const out = [];
+  const add = (c) => { if (!out.some((o) => o.key === c.key)) out.push(c); };
+
+  activeExams().forEach((x) => {
+    if (!x.date) return;
+    const course = S.courses.find((c) => c.id === x.courseId);
+    const cname = course ? course.name : '';
+    const label = `Exam ${x.number}${cname ? ' (' + cname + ')' : ''}`;
+
+    coveredLectureIds(x).forEach((lid) => {
+      const l = S.lectures.find((y) => y.id === lid);
+      if (!l || !l.date || l.date < t || (l.progress || {}).firstPass) return;
+      add({ key: `first|${lid}|${l.date}`, kind: 'first', date: l.date, courseId: x.courseId, label: `First pass: ${l.name}${cname ? ' (' + cname + ')' : ''}` });
+    });
+
+    const practice = addDays(x.date, -PRACTICE_DAYS_BEFORE);
+    if (practice >= t) add({ key: `practice|${x.id}|${practice}`, kind: 'practice', date: practice, courseId: x.courseId, label: `Practice exam: ${label}` });
+
+    if (course && course.cumulative) {
+      const rd = addDays(x.date, -CUMULATIVE_REVIEW_DAYS_BEFORE);
+      if (rd >= t) add({ key: `review|${x.id}|${rd}`, kind: 'review', date: rd, courseId: x.courseId, label: `High-yield review: ${label}` });
+    } else {
+      NORMAL_REVIEW_DAYS_AFTER.forEach((n) => {
+        const rd = addDays(x.date, n);
+        if (rd >= t) add({ key: `review|${x.id}|${rd}`, kind: 'review', date: rd, courseId: x.courseId, label: `High-yield review after ${label}` });
+      });
+    }
+  });
+
+  const upcoming = activeExams().map((x) => x.date).filter((d) => d && d >= t);
+  if (upcoming.length) {
+    const last = upcoming.sort().slice(-1)[0];
+    for (let d = t; d < last; d = addDays(d, 1)) {
+      add({ key: `anki|${d}`, kind: 'anki', date: d, courseId: '', label: 'Anki reviews' });
+    }
+  }
+  return out;
+}
+
+// Adds new suggestions, drops pending ones that no longer apply, and keeps accepted and rejected ones.
+function refreshPrep() {
+  S.prep = S.prep || [];
+  const cands = prepCandidates();
+  const keys = new Set(cands.map((c) => c.key));
+  S.prep = S.prep.filter((p) => p.status !== 'pending' || keys.has(p.key));
+  cands.forEach((c) => {
+    if (!S.prep.some((p) => p.key === c.key)) {
+      S.prep.push({ id: uid('p_'), ...c, status: 'pending' });
+    }
+  });
+}
+
+function acceptPrep(id, date) {
+  const p = (S.prep || []).find((x) => x.id === id);
+  if (!p || p.status !== 'pending') return;
+  if (!validDate(date)) { alert('Pick a valid date.'); return; }
+  p.date = date;
+  p.status = 'accepted';
+  const e = { id: uid('e_'), title: p.label, date, start: '', end: '', type: 'study', courseId: p.courseId || '' };
+  S.events.push(e);
+  p.eventId = e.id;
+}
+
+function rejectPrep(id) {
+  const p = (S.prep || []).find((x) => x.id === id);
+  if (p && p.status === 'pending') p.status = 'rejected';
+}
+
+function prepAnkiAll(accept) {
+  (S.prep || []).filter((p) => p.kind === 'anki' && p.status === 'pending').forEach((p) => {
+    if (accept) acceptPrep(p.id, p.date);
+    else rejectPrep(p.id);
+  });
+}
+
+function prepPanelHTML() {
+  refreshPrep();
+  const pending = S.prep.filter((p) => p.status === 'pending');
+  if (!pending.length) return '';
+  const rowFor = (p) => `<form data-form="prepAccept" data-id="${p.id}" class="form">
+      <span>${esc(p.label)}</span>
+      <input type="date" name="date" value="${p.date}" required>
+      <button class="ghost">Accept</button>
+      <button class="ghost" type="button" data-act="prepReject" data-id="${p.id}">Reject</button>
+    </form>`;
+  const anki = pending.filter((p) => p.kind === 'anki');
+  const other = pending.filter((p) => p.kind !== 'anki').sort((a, b) => a.date.localeCompare(b.date));
+  const ankiRow = anki.length ? `<div class="form"><span>Anki reviews: ${anki.length} day${anki.length === 1 ? '' : 's'}, from ${fmtDate(anki[0].date)} to ${fmtDate(anki[anki.length - 1].date)}</span>
+      <button class="ghost" data-act="prepAnkiAll" data-accept="1">Accept all</button>
+      <button class="ghost" data-act="prepAnkiAll" data-accept="0">Reject all</button></div>` : '';
+  return `<section class="glass"><h3>Prep suggestions <span class="meta">Accepted items become study blocks on the Week schedule</span></h3>
+    ${ankiRow}
+    ${other.map(rowFor).join('')}
+    <p class="meta">You can change a date before accepting. Rejected suggestions are not offered again.</p>
+  </section>`;
+}
+
+</script>
+<script>
+// Shared course guide: a standalone HTML file with the exams you marked as shared.
+// Includes difficulty, notes, and each deck's link. Grades only appear when you also tick "Include grade".
+// Private data (other exams, grades not ticked, cards, backups) is never written to the file.
+// Depends on app.js helpers and exams.js (coveredLectureIds, lectureName).
+
+function safeLink(url) {
+  return /^https?:\/\//i.test(url || '') ? url : '';
+}
+
+function guideDecksFor(x) {
+  const covered = new Set(coveredLectureIds(x));
+  const lectureDecks = S.decks.filter((d) => (!d.kind || d.kind === 'lecture') && covered.has(d.lectureId));
+  const examDecks = S.decks.filter((d) => d.examId === x.id);
+  return [...lectureDecks, ...examDecks].map((d) => ({
+    name: d.name,
+    lecture: d.lectureId ? lectureName(d.lectureId) : (d.kind === 'review' ? 'High-yield review' : 'Practice exam'),
+    link: safeLink(d.deckLink)
+  }));
+}
+
+function guideExamHTML(x) {
+  const decks = guideDecksFor(x);
+  const notes = x.notes ? `<p class="notes">${esc(x.notes).replace(/\n/g, '<br>')}</p>` : '';
+  const grade = x.showGrade && x.grade ? ` · Grade: ${esc(x.grade)}` : '';
+  const items = decks.map((d) => `<li>${d.link ? `<a href="${esc(d.link)}">${esc(d.name)}</a>` : esc(d.name)} <span class="meta">${esc(d.lecture)}</span></li>`).join('');
+  return `<article class="exam">
+    <h3>Exam ${esc(String(x.number))}${x.date ? ' · ' + esc(x.date) : ''}</h3>
+    <p>Difficulty: ${esc(String(x.difficulty || 3))} of 5${grade}</p>
+    ${notes}
+    <h4>Decks</h4>
+    <ul>${items || '<li class="meta">No decks attached</li>'}</ul>
+  </article>`;
+}
+
+function buildGuideHTML() {
+  const sections = S.courses.map((c) => {
+    const exams = S.exams.filter((x) => x.courseId === c.id && x.shared).sort((a, b) => Number(a.number) - Number(b.number));
+    if (!exams.length) return '';
+    return `<section><h2>${esc(c.name)}</h2>${exams.map(guideExamHTML).join('')}</section>`;
+  }).join('');
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course guide</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #3E0F1F; background: #F6F1EC; max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 28px; margin-bottom: 4px; } h2 { margin-top: 32px; border-bottom: 2px solid #5E8C74; padding-bottom: 4px; }
+  .exam { background: #fff; border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .exam h3 { margin: 0 0 6px; } .notes { white-space: normal; background: #F3EEE6; padding: 10px; border-radius: 8px; }
+  .meta { color: #7a6a6f; font-size: 13px; margin-left: 6px; } a { color: #5E8C74; }
+</style></head>
+<body>
+<h1>Course guide</h1>
+<p class="meta">Written ${esc(todayStr())}. Only the exams the author chose to share.</p>
+${sections || '<p>No exams are shared yet.</p>'}
+</body></html>`;
+}
+
+async function exportGuide() {
+  if (!S.exams.some((x) => x.shared)) { alert('Mark at least one exam as "Include in shared course guide" first.'); return; }
+  const html = buildGuideHTML();
+  const name = `course-guide-${todayStr()}.html`;
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }] });
+      const writable = await handle.createWritable();
+      await writable.write(html);
+      await writable.close();
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+      // Otherwise fall back to a normal download.
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+</script>
+<script>
+// Remote and keyboard control for study sessions.
+// 1-4: choose an answer (multiple choice), or rate Again, Hard, Good, Easy (when rating is on).
+// Up or Page Up: confirm the chosen answer, reveal the answer (Anki), or confirm the highlighted rating.
+// Down or Page Down: go to the next card, once the card is finished.
+// Ignored while typing in a form field, and outside a study session.
+document.addEventListener('keydown', async (e) => {
+  if (VIEW !== 'study' || !SESSION || SESSION.done) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target && e.target.tagName) || '')) return;
+  const ref = currentRef();
+  if (!ref) return;
+  const deck = findDeck(ref.deckId);
+  const card = deck && deck.cards[ref.idx];
+  if (!card) return;
+
+  const k = e.key;
+  const digit = ['1', '2', '3', '4'].includes(k);
+  const up = k === 'ArrowUp' || k === 'PageUp';
+  const down = k === 'ArrowDown' || k === 'PageDown';
+  if (!digit && !up && !down) return;
+  e.preventDefault();
+
+  const key = cardKey(ref.deckId, ref.idx);
+  const isMC = SESSION.mode !== 'anki';
+  const answered = SESSION.answers[key] !== undefined;
+  const revealed = !!SESSION.revealed[key];
+  const graded = SESSION.graded[key] !== undefined;
+
+  if (digit) {
+    const n = Number(k);
+    if (isMC && !answered) {
+      SESSION.selected = SESSION.selected || {};
+      SESSION.selected[key] = n - 1;
+      render();
+      return;
+    }
+    const canRate = SESSION.rate && !graded && (isMC ? answered : revealed);
+    if (canRate) await studyAct('studyGrade', { dataset: { g: String(n) } });
+    return;
+  }
+
+  if (up) {
+    if (isMC && !answered) {
+      const sel = SESSION.selected && SESSION.selected[key];
+      if (sel !== undefined) await pickAnswer(sel);
+      return;
+    }
+    if (!isMC && !revealed) { await revealAnki(); return; }
+    if (isMC && SESSION.rate && !graded) {
+      await studyAct('studyGrade', { dataset: { g: String(SESSION.answers[key] === card.answer ? 3 : 1) } });
+    }
+    return;
+  }
+
+  if (down) {
+    const ready = isMC ? answered && (!SESSION.rate || graded) : revealed && (!SESSION.rate || graded);
+    if (ready) await nextCard();
+  }
+});
+
+</script>
+<script>
+// Daily study time blocks. Each day gets study time from its scheduled cards (minutes per card, within a min and max),
+// split into 45-minute blocks with 15-minute breaks, starting at Settings → Study blocks → start time.
+// Blocks are computed, not stored. You can move a block to another day or hide it. Those changes are saved in S.blockPos.
+// Depends on app.js helpers, study.js (cardKey, poolRefs via today.js dueLoad pattern) and today.js (cardPolicy).
+
+const BLOCK_MIN = 45;
+const BREAK_MIN = 15;
+
+function blockStartMin() {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(S.settings.blockStart || '09:00');
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 9 * 60;
+}
+
+function fmtMin(m) {
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+function blockIndex(id) {
+  return Number(id.split('_').pop()) || 0;
+}
+
+// Minutes for one card: first-pass (new) cards and review cards take different times (Settings, in seconds).
+function cardMinutes(isNew) {
+  return (isNew ? S.settings.secNew : S.settings.secReview) / 60;
+}
+
+// Study minutes for one day, from its planned minutes. Weekends allow a longer maximum (you have class on weekdays).
+function dayMinutes(minutes, date) {
+  if (!minutes) return 0;
+  const s = S.settings;
+  const wd = parseYmd(date).getDay();
+  const max = wd === 0 || wd === 6 ? s.blockMaxWeekendMinutes : s.blockMaxMinutes;
+  return Math.min(max, Math.max(s.blockMinMinutes, Math.round(minutes)));
+}
+
+// Study minutes due on each day, from `from`. Overdue cards count on today (as review cards). Uses the daily queue's pool.
+function dueLoadRange(from, days) {
+  const t = todayStr();
+  const load = Array(days).fill(0);
+  poolRefs([]).forEach((r) => {
+    const st = S.cards[cardKey(r.deckId, r.idx)];
+    const due = !st || st.due < t ? t : st.due;
+    const i = daysBetween(from, due);
+    if (i >= 0 && i < days) load[i] += cardMinutes(!st);
+  });
+  return load;
+}
+
+// Blocks for the given days (YYYY-MM-DD list, consecutive). Includes blocks moved into these days from elsewhere.
+function planBlocks(days) {
+  const t = todayStr();
+  const loads = isRecovery() ? recoveryLoads(days) : dueLoadRange(days[0], days.length);
+  const found = new Map();
+  days.forEach((d, idx) => {
+    if (d < t) return;
+    const n = Math.ceil((dayMinutes(loads[idx], d) + ((S.timeExtra || {})[d] || 0)) / BLOCK_MIN);
+    for (let i = 0; i < n; i++) {
+      const id = `tb_${d}_${i}`;
+      found.set(id, { id, date: d, index: i });
+    }
+  });
+  const pos = S.blockPos || {};
+  Object.keys(pos).forEach((id) => {
+    const p = pos[id];
+    if (!p.hidden && p.date && days.includes(p.date) && !found.has(id)) {
+      found.set(id, { id, date: p.date, index: blockIndex(id) });
+    }
+  });
+  const out = [];
+  found.forEach((b) => {
+    const p = pos[b.id] || {};
+    if (p.hidden) return;
+    const date = p.date || b.date;
+    if (!days.includes(date)) return;
+    const startMin = p.startMin != null ? p.startMin : blockStartMin() + b.index * (BLOCK_MIN + BREAK_MIN);
+    out.push({ id: b.id, date, startMin });
+  });
+  return out;
+}
+
+function blockChipHTML(b) {
+  return `<div class="chip t-study" draggable="true" data-drag="tb:${b.id}">
+    <span>${fmtMin(b.startMin)}–${fmtMin(b.startMin + BLOCK_MIN)} Study block</span>
+    <button class="x" data-act="hideBlock" data-id="${b.id}">×</button>
+  </div>`;
+}
+
+// Drop a block on a day: keeps its start time, changes only the day.
+function moveBlock(id, toDate) {
+  S.blockPos = S.blockPos || {};
+  const cur = S.blockPos[id] || {};
+  S.blockPos[id] = { ...cur, date: toDate, startMin: cur.startMin != null ? cur.startMin : blockStartMin() + blockIndex(id) * (BLOCK_MIN + BREAK_MIN) };
+}
+
+function hideBlock(id) {
+  S.blockPos = S.blockPos || {};
+  S.blockPos[id] = { ...(S.blockPos[id] || {}), hidden: true };
+}
+
+</script>
+<script>
+// Recovery mode. When overdue cards reach the yellow warning, you can start recovery:
+// new cards pause, and the overdue backlog is spread over the next 7 days (weekends get double a weekday's share).
+// Recovery turns itself off when fewer than RECOVERY_OFF_BELOW overdue cards remain.
+// Depends on app.js helpers, study.js (poolRefs, cardKey) and blocks.js (dueLoadRange).
+
+const RECOVERY_DAYS = 7;
+const RECOVERY_OFF_BELOW = 20;
+
+function isRecovery() {
+  return !!S.settings.recovery;
+}
+
+function isWeekendYmd(d) {
+  const wd = parseYmd(d).getDay();
+  return wd === 0 || wd === 6;
+}
+
+// Overdue review cards (not new, not hidden), oldest first.
+function overdueCards() {
+  const t = todayStr();
+  return poolRefs([])
+    .map((r) => ({ key: cardKey(r.deckId, r.idx), st: S.cards[cardKey(r.deckId, r.idx)] }))
+    .filter((x) => x.st && x.st.due < t)
+    .sort((a, b) => a.st.due.localeCompare(b.st.due));
+}
+
+// Which day (0 = today, up to 6) each overdue card is worked on during recovery. Oldest cards come first.
+function recoveryAssignments() {
+  const t = todayStr();
+  const list = overdueCards();
+  const weights = [...Array(RECOVERY_DAYS)].map((_, i) => (isWeekendYmd(addDays(t, i)) ? 2 : 1));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const caps = [];
+  let acc = 0;
+  weights.forEach((w) => { acc += w; caps.push(Math.round(list.length * acc / sum)); });
+  const out = new Map();
+  list.forEach((x, p) => {
+    let day = 0;
+    while (day < caps.length - 1 && p >= caps[day]) day++;
+    out.set(x.key, day);
+  });
+  return out;
+}
+
+// Study load per day during recovery: reviews due that day, plus this day's share of the overdue backlog. No new cards.
+function recoveryLoads(days) {
+  const t = todayStr();
+  const load = days.map(() => 0);
+  poolRefs([]).forEach((r) => {
+    const st = S.cards[cardKey(r.deckId, r.idx)];
+    if (!st || st.due < t) return;
+    const i = daysBetween(days[0], st.due);
+    if (i >= 0 && i < days.length) load[i] += cardMinutes(false);
+  });
+  recoveryAssignments().forEach((off) => {
+    const i = daysBetween(days[0], addDays(t, off));
+    if (i >= 0 && i < days.length) load[i] += cardMinutes(false);
+  });
+  return load;
+}
+
+// Turns recovery off once the backlog is small. Called from Today.
+function recoveryAutoOff() {
+  if (isRecovery() && overdueCards().length < RECOVERY_OFF_BELOW) S.settings.recovery = false;
+}
+
+function recoveryBannerHTML(total, lvl) {
+  if (isRecovery()) {
+    return `<div class="banner"><strong>Recovery mode is on.</strong> ${total} overdue cards are spread over the next ${RECOVERY_DAYS} days, weekends getting the most. New cards are paused. It turns off on its own when fewer than ${RECOVERY_OFF_BELOW} overdue cards remain.
+      <button class="ghost" data-act="recoveryOff">Turn off now</button></div>`;
+  }
+  const msg = lvl === 'red' ? 'The backlog is large.' : 'Reviews are starting to pile up.';
+  return `<div class="banner"><strong>${total} overdue cards.</strong> ${msg} Recovery mode spreads them over the next ${RECOVERY_DAYS} days and pauses new cards.
+    <button data-act="recoveryOn">Start recovery mode</button></div>`;
+}
+
+</script>
+<script>
+// Heavy study week plan. Looks 14 days ahead. A day is heavy when its scheduled cards need more study time
+// than its limit (Settings: weekday or weekend maximum). Extra work moves to the nearest earlier days that have room,
+// a little each day, and the popup asks you to accept. Accepted plans are stored as:
+//   S.timeExtra  {date: extra minutes on that day}   -> extra study blocks
+//   S.timeMoved  {date: minutes moved off that day}  -> the heavy day's demand goes down
+//   S.timeKeep   [date]                              -> heavy days you chose to keep as they are
+// Depends on app.js helpers, blocks.js (isWeekendYmd via recovery.js) and study.js (poolRefs, cardKey).
+
+const TIME_WINDOW_DAYS = 14;
+
+function timeCapFor(d) {
+  return isWeekendYmd(d) ? S.settings.blockMaxWeekendMinutes : S.settings.blockMaxMinutes;
+}
+
+// Study minutes wanted on each day from scheduled cards (new cards count on today). Overdue cards are left to recovery mode.
+function timeDemand(days) {
+  const t = todayStr();
+  const load = days.map(() => 0);
+  poolRefs([]).forEach((r) => {
+    const st = S.cards[cardKey(r.deckId, r.idx)];
+    const due = st ? st.due : t;
+    if (due < t) return;
+    const i = daysBetween(days[0], due);
+    if (i >= 0 && i < days.length) load[i] += cardMinutes(!st);
+  });
+  return load;
+}
+
+function timePlan() {
+  if (isRecovery()) return null;
+  const t = todayStr();
+  const days = [...Array(TIME_WINDOW_DAYS)].map((_, i) => addDays(t, i));
+  const extraSt = S.timeExtra || {};
+  const movedSt = S.timeMoved || {};
+  const keep = S.timeKeep || [];
+  const demand = timeDemand(days).map((n, i) => Math.max(0, n - (movedSt[days[i]] || 0)));
+  const cap = days.map((d) => timeCapFor(d) + (extraSt[d] || 0));
+  const used = days.map(() => 0);
+  const extra = {};
+  const moved = {};
+  const unplaced = [];
+  const heavy = [];
+  days.forEach((d, j) => {
+    if (demand[j] <= cap[j] || keep.includes(d)) return;
+    heavy.push(d);
+    const original = demand[j] - cap[j];
+    let over = original;
+    for (let i = j - 1; i >= 0 && over > 0; i--) {
+      const spare = Math.max(0, cap[i] - demand[i] - used[i]);
+      const take = Math.min(spare, over);
+      used[i] += take;
+      over -= take;
+    }
+    moved[d] = original - over;
+    if (over > 0) unplaced.push({ date: d, minutes: Math.round(over) });
+  });
+  days.forEach((d, i) => { if (used[i] > 0) extra[d] = Math.round(used[i]); });
+  return { heavy, extra, moved, unplaced };
+}
+
+function acceptTimePlan() {
+  const plan = timePlan();
+  if (!plan) return;
+  S.timeExtra = S.timeExtra || {};
+  S.timeMoved = S.timeMoved || {};
+  S.timeKeep = S.timeKeep || [];
+  Object.entries(plan.extra).forEach(([d, m]) => { S.timeExtra[d] = (S.timeExtra[d] || 0) + m; });
+  Object.entries(plan.moved).forEach(([d, m]) => { S.timeMoved[d] = (S.timeMoved[d] || 0) + Math.round(m); });
+  // Days that still can't fit are acknowledged so the popup doesn't repeat.
+  plan.unplaced.forEach((u) => { if (!S.timeKeep.includes(u.date)) S.timeKeep.push(u.date); });
+}
+
+function keepTimePlan() {
+  const plan = timePlan();
+  if (!plan) return;
+  S.timeKeep = S.timeKeep || [];
+  plan.heavy.forEach((d) => { if (!S.timeKeep.includes(d)) S.timeKeep.push(d); });
+}
+
+function timePromptHTML() {
+  if (heavyPopupHTML()) return '';
+  const plan = timePlan();
+  if (!plan || !plan.heavy.length) return '';
+  const extraRows = Object.keys(plan.extra).sort().map((d) => `<li>${fmtDate(d)}: about ${plan.extra[d]} extra minutes</li>`).join('');
+  const notFit = plan.unplaced.length
+    ? `<p class="meta">${plan.unplaced.map((u) => `${u.minutes} minutes on ${fmtDate(u.date)} can't fit in earlier days.`).join(' ')} Consider pausing new cards for a few days or raising the time limit in Settings.</p>`
+    : '';
+  return `<div class="modal-back"><div class="modal glass">
+    <h3>Heavy study week ahead</h3>
+    <p>${plan.heavy.map((d) => fmtDate(d)).join(', ')} ${plan.heavy.length === 1 ? 'is' : 'are'} over your study time limit (${S.settings.blockMaxMinutes / 60} hours on weekdays, ${S.settings.blockMaxWeekendMinutes / 60} on weekends).</p>
+    ${extraRows ? `<p>Plan: add a little study time on the days before, so no single day is crammed:</p><ul>${extraRows}</ul>` : '<p>There are no earlier days with room, so this can\'t be spread out.</p>'}
+    ${notFit}
+    <form data-form="timePlan" class="form">
+      <button>Accept plan</button>
+      <button class="ghost" type="button" data-act="timeKeep">Keep as is</button>
+    </form>
+  </div></div>`;
+}
+
+</script>
+<script>
+// Tags and saved filters.
+// Tags: the tags on each card (written by the AI when the deck was made) are used as they are.
+// You can rename or remove a tag everywhere from the Study screen.
+// Saved filters: pick any mix of course, lecture, unit, tag, yield, and tier. Each saved filter is a one-click
+// session on the Study screen. Filter sessions use every deck and include low-yield cards that are hidden.
+// Depends on app.js helpers, study.js (poolRefs, findDeck, cardKey) and exams.js (lectures).
+
+const FILTER_TIERS = [['any', 'Any tier'], ['easy', 'Easy (Quizlet)'], ['realistic', 'Realistic'], ['hard', 'Hard']];
+
+// All tags in use, with how many cards have each.
+function allTags() {
+  const counts = {};
+  S.decks.forEach((d) => d.cards.forEach((c) => (c.tags || []).forEach((t) => { counts[t] = (counts[t] || 0) + 1; })));
+  return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function filterMatches(f, deck, idx) {
+  const card = deck.cards[idx];
+  const lec = deck.lectureId ? S.lectures.find((l) => l.id === deck.lectureId) : null;
+  const courseId = lec ? lec.courseId : deck.courseId;
+  if (f.courses && f.courses.length && !f.courses.includes(courseId)) return false;
+  if (f.lectures && f.lectures.length && !f.lectures.includes(deck.lectureId)) return false;
+  if (f.units && f.units.length && !(lec && f.units.includes(lec.unit))) return false;
+  if (f.tags && f.tags.length && !(card.tags || []).some((t) => f.tags.includes(t))) return false;
+  if (f.yield && f.yield !== 'any' && (card.yield || 'high') !== f.yield) return false;
+  if (f.tier && f.tier !== 'any' && deck.tier !== f.tier) return false;
+  return true;
+}
+
+// Cards for a saved filter, in deck order. Explicit picks include hidden low-yield cards.
+function filterRefs(f) {
+  return poolRefs(S.decks.map((d) => d.id))
+    .filter((r) => {
+      const deck = findDeck(r.deckId);
+      return deck && filterMatches(f, deck, r.idx);
+    });
+}
+
+function startFilterSession(id) {
+  const f = (S.filters || []).find((x) => x.id === id);
+  if (!f) return;
+  const refs = filterRefs(f);
+  if (!refs.length) { alert(`Nothing matches "${f.name}" right now.`); return; }
+  SESSION = null;
+  const prev = STUDY_SETUP.source;
+  STUDY_SETUP.source = 'filter:' + id;
+  startSession();
+  STUDY_SETUP.source = prev; // the dropdown on the setup screen keeps its own choice
+}
+
+function filterFromForm(f) {
+  const v = (n) => f.elements[n]?.value?.trim() ?? '';
+  const pick = (n) => [...(f.elements[n]?.selectedOptions || [])].map((o) => o.value);
+  const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
+  return {
+    id: uid('f_'),
+    name: v('name'),
+    courses: pick('courses'),
+    lectures: pick('lectures'),
+    units: list(v('units')),
+    tags: list(v('tags')),
+    yield: ['high', 'low'].includes(v('yield')) ? v('yield') : 'any',
+    tier: FILTER_TIERS.some(([k]) => k === v('tier')) ? v('tier') : 'any'
+  };
+}
+
+function filterSummary(f) {
+  const parts = [];
+  if (f.courses && f.courses.length) parts.push(f.courses.map((id) => courseName(id)).join(', '));
+  if (f.lectures && f.lectures.length) parts.push(f.lectures.map((id) => lectureName(id)).join(', '));
+  if (f.units && f.units.length) parts.push('units ' + f.units.join(', '));
+  if (f.tags && f.tags.length) parts.push('tags ' + f.tags.join(', '));
+  if (f.yield && f.yield !== 'any') parts.push(f.yield + ' yield');
+  if (f.tier && f.tier !== 'any') parts.push(f.tier + ' tier');
+  return parts.join(' · ') || 'all cards';
+}
+
+function renameTag(from, to) {
+  const a = (from || '').trim();
+  const b = (to || '').trim();
+  if (!a || !b || a === b) return;
+  S.decks.forEach((d) => d.cards.forEach((c) => {
+    if (!c.tags) return;
+    c.tags = [...new Set(c.tags.map((t) => (t === a ? b : t)))];
+  }));
+}
+
+function removeTag(tag) {
+  S.decks.forEach((d) => d.cards.forEach((c) => {
+    if (c.tags) c.tags = c.tags.filter((t) => t !== tag);
+  }));
+}
+
+function filtersHTML() {
+  const tags = allTags();
+  const courses = activeCourses().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  const lectures = S.lectures.map((l) => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
+  const saved = (S.filters || []).map((f) => `<div class="row">
+      <button data-act="studyFilter" data-id="${f.id}">Start: ${esc(f.name)}</button>
+      <span class="meta">${esc(filterSummary(f))}</span>
+      <button class="x" data-act="delFilter" data-id="${f.id}">×</button>
+    </div>`).join('');
+  const tagRows = tags.map(([t, n]) => `<div class="row">
+      <span>${esc(t)} <span class="meta">${n} card${n === 1 ? '' : 's'}</span></span>
+      <form data-form="renameTag" data-from="${esc(t)}" class="form">
+        <input name="to" placeholder="Rename to" style="width:140px">
+        <button class="ghost">Rename</button>
+      </form>
+      <button class="x" data-act="removeTag" data-tag="${esc(t)}">Remove from all cards</button>
+    </div>`).join('');
+  return `<section class="glass"><h3>Saved filters</h3>
+      ${saved || '<p class="meta">No saved filters yet.</p>'}
+      <form data-form="addFilter" class="form">
+        <input name="name" placeholder="Filter name, e.g. Anatomy hard" required>
+        <label>Courses <select name="courses" multiple size="3">${courses}</select></label>
+        <label>Lectures <select name="lectures" multiple size="3">${lectures}</select></label>
+        <input name="units" placeholder="Units, comma separated">
+        <input name="tags" placeholder="Tags, comma separated">
+        <select name="yield"><option value="any">Any yield</option><option value="high">High yield</option><option value="low">Low yield</option></select>
+        <select name="tier">${FILTER_TIERS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>
+        <button>Save filter</button>
+      </form>
+    </section>
+    <section class="glass"><h3>Tags</h3>
+      ${tagRows || '<p class="meta">No tags yet. Tags come from the decks you import.</p>'}
+    </section>`;
+}
+
+</script>
+<script>
+// Screens, actions and rendering. Depends on db.js.
+
+const NAV = [
+  ['Plan', [['today', 'Today'], ['week', 'Week'], ['study', 'Study'], ['dashboard', 'Dashboard']]],
+  ['School', [['courses', 'Courses & decks'], ['exams', 'Exams'], ['assignments', 'Assignments']]],
+  ['Life', [['home', 'Home'], ['selfcare', 'Self-care']]],
+  ['App', [['settings', 'Settings']]]
+];
+
+let S = null;
+let VIEW = 'today';
+let WEEK_START = '';
+let WEEK_RANGE = 'week'; // 'week' | 'two' | 'exam' (planning window; not saved)
+let backupTimer = null;
+
+const $ = (sel) => document.querySelector(sel);
+
+// ---------- helpers ----------
+function uid(prefix) { return prefix + Math.random().toString(36).slice(2, 10); }
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function ymd(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function todayStr() { return ymd(new Date()); }
+function parseYmd(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function addDays(s, n) { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
+function daysBetween(a, b) { return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+function weekStart(s) { const d = parseYmd(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); }
+function fmtDate(s) { return s ? parseYmd(s).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) : ''; }
+function byStart(a, b) { return (a.start || '').localeCompare(b.start || ''); }
+function byDue(a, b) { return a.due.localeCompare(b.due); }
+function greet() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+function totalCards() { return S.decks.reduce((n, d) => n + d.cards.length, 0); }
+function empty(msg) { return `<p class="empty">${esc(msg)}</p>`; }
+function fileBase(name) { return name.replace(/\.html?$/i, ''); }
+function courseName(id) { const c = S.courses.find((x) => x.id === id); return c ? c.name : ''; }
+
+// ---------- habits ----------
+function habitDone(h, v) {
+  if (h.kind === 'check') return !!v;
+  return (Number(v) || 0) >= (h.goal || 1);
+}
+// Streak: done days build it. Missed days don't break it unless you exceed the rest-day allowance in any 7-day window.
+function streakFor(h) {
+  const rest = S.settings.restDaysPerWeek ?? 2;
+  let streak = 0;
+  const misses = [];
+  let d = todayStr();
+  for (let i = 0; i < 365; i++) {
+    const v = (S.habitLog[d] || {})[h.id];
+    if (habitDone(h, v)) {
+      streak++;
+    } else if (i > 0) {
+      misses.push(d);
+      if (misses.filter((m) => daysBetween(d, m) <= 6).length > rest) break;
+    }
+    d = addDays(d, -1);
+  }
+  return streak;
+}
+function setHabit(hid, date, value) {
+  S.habitLog[date] = S.habitLog[date] || {};
+  S.habitLog[date][hid] = value;
+}
+function habitCell(h, date) {
+  const v = (S.habitLog[date] || {})[h.id];
+  if (h.kind === 'check') {
+    return `<input type="checkbox" data-change="habit" data-hid="${h.id}" data-date="${date}" ${v ? 'checked' : ''}>`;
+  }
+  return `<input class="num" type="number" min="0" value="${v ?? ''}" data-change="habitNum" data-hid="${h.id}" data-date="${date}">`;
+}
+
+// ---------- rows ----------
+function eventRow(e) {
+  const badge = e.type === 'exam' ? '<span class="badge">Exam</span>' : '';
+  return `<div class="row ${e.type === 'exam' ? 'major' : ''}"><span class="time">${esc(e.start || '')}</span><span>${esc(e.title)}</span>${badge}<span class="meta">${esc(e.type)}</span><button class="x" data-act="del" data-kind="event" data-id="${e.id}">×</button></div>`;
+}
+
+function assignRow(a) {
+  const c = courseName(a.courseId);
+  const overdue = !a.done && a.due < todayStr();
+  return `<div class="row ${a.major && !a.done ? 'major' : ''}">
+    <input type="checkbox" data-change="assignDone" data-id="${a.id}" ${a.done ? 'checked' : ''}>
+    <span class="${a.done ? 'done' : ''}">${esc(a.title)}</span>
+    ${a.major && !a.done ? '<span class="badge">Major</span>' : ''}
+    ${overdue ? '<span class="badge">Overdue</span>' : ''}
+    <span class="meta">${c ? esc(c) + ' · ' : ''}due ${fmtDate(a.due)}</span>
+    <button class="x" data-act="del" data-kind="assign" data-id="${a.id}">×</button>
+  </div>`;
+}
+
+// ---------- views ----------
+// Number of weeks the planning window shows, starting at WEEK_START.
+// First Monday shown by the planning window.
+function weekBase() {
+  return WEEK_RANGE === 'semester' ? weekStart(S.settings.semesterStart) : WEEK_START;
+}
+
+function weekCount() {
+  if (WEEK_RANGE === 'semester') {
+    return Math.min(20, Math.floor(daysBetween(weekBase(), S.settings.semesterEnd) / 7) + 1);
+  }
+  if (WEEK_RANGE === 'two') return 2;
+  if (WEEK_RANGE === 'exam') {
+    const next = activeExams().filter((x) => x.date && x.date >= todayStr()).sort((a, b) => a.date.localeCompare(b.date))[0];
+    if (!next) return 1;
+    const end = weekStart(next.date);
+    return Math.min(12, Math.floor(daysBetween(WEEK_START, end) / 7) + 1);
+  }
+  return 1;
+}
+
+function viewWeek() {
+  const weeks = weekCount();
+  const base = weekBase();
+  const days = [...Array(7 * weeks)].map((_, i) => addDays(base, i));
+  const blocks = planBlocks(days);
+  const cols = days.map((d) => {
+    const evs = S.events.filter((e) => e.date === d).sort(byStart);
+    const dues = S.assignments.filter((a) => a.due === d);
+    return `<div class="day" data-drop="${d}">
+      <div class="dh ${d === todayStr() ? 'now' : ''}">${fmtDate(d)}</div>
+      ${choreChipsHTML(d)}
+      ${blocks.filter((b) => b.date === d).sort((a, b) => a.startMin - b.startMin).map(blockChipHTML).join('')}
+      ${activeExams().filter((x) => x.date === d).map((x) => `<div class="chip due">★ Exam ${x.number}: ${esc(courseName(x.courseId))}</div>`).join('')}
+      ${dues.map((a) => `<div class="chip due ${a.done ? 'done' : ''}">${a.major ? '★ ' : ''}Due: ${esc(a.title)}</div>`).join('')}
+      ${S.meals.filter((m) => m.date === d).map((m) => `<div class="chip t-cook" title="${esc((m.ingredients || []).join(', '))}"><span>Cook ${esc(m.meal)}: ${esc(m.name)}</span><button class="x" data-act="del" data-kind="meal" data-id="${m.id}">×</button></div>`).join('')}
+      ${evs.map((e) => `<div class="chip t-${esc(e.type)}" draggable="true" data-drag="${e.id}"><span>${e.type === 'exam' ? '★ ' : ''}${esc(e.start || '')} ${esc(e.title)}</span><button class="x" data-act="del" data-kind="event" data-id="${e.id}">×</button></div>`).join('')}
+    </div>`;
+  });
+
+  return `
+    <header class="head">
+      <h1>Week</h1>
+      <div class="weeknav">
+        ${WEEK_RANGE === 'semester' ? '' : '<button class="ghost" data-act="weekPrev">‹</button>'}
+        <span>${fmtDate(base)} – ${fmtDate(addDays(base, 7 * weeks - 1))}</span>
+        ${WEEK_RANGE === 'semester' ? '' : '<button class="ghost" data-act="weekNext">›</button>'}
+        ${WEEK_RANGE === 'semester' ? '' : '<button class="ghost" data-act="weekToday">Today</button>'}
+        <select data-change="weekRange" aria-label="Planning window">
+          <option value="week" ${WEEK_RANGE === 'week' ? 'selected' : ''}>This week</option>
+          <option value="two" ${WEEK_RANGE === 'two' ? 'selected' : ''}>Next 2 weeks</option>
+          <option value="exam" ${WEEK_RANGE === 'exam' ? 'selected' : ''}>Through next exam</option>
+          <option value="semester" ${WEEK_RANGE === 'semester' ? 'selected' : ''}>Full semester</option>
+        </select>
+      </div>
+    </header>
+    <div class="weekscroll">${[...Array(weeks)].map((_, w) => `<div class="weekgrid">${cols.slice(w * 7, w * 7 + 7).join('')}</div>`).join('')}</div>
+    <section class="glass"><h3>Add an event <span class="meta">Drag events between days to move them</span></h3>
+      <form data-form="addEvent" class="form">
+        <input name="title" placeholder="Event name" required>
+        <input type="date" name="date" value="${todayStr()}" required>
+        <input type="time" name="start">
+        <input type="time" name="end">
+        <select name="courseId"><option value="">No course</option>
+          ${activeCourses().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+        </select>
+        <select name="type">
+          <option value="class">Class</option>
+          <option value="study">Study block</option>
+          <option value="personal">Personal</option>
+        </select>
+        <button>Add event</button>
+      </form>
+    </section>`;
+}
+
+function viewCourses() {
+  const courseBlocksFor = (list) => list.map((c) => {
+    const lecs = S.lectures.filter((l) => l.courseId === c.id);
+    const lecBlocks = lecs.map((l) => {
+      const ds = S.decks.filter((d) => d.lectureId === l.id);
+      return `<div style="margin-bottom:14px">
+        <div class="row"><strong>${esc(l.name)}</strong><span class="meta">${esc(l.unit || '')} ${l.date ? fmtDate(l.date) : ''}</span><button class="ghost" data-act="studyReviewLec" data-id="${l.id}">Review low-yield</button><button class="x" data-act="del" data-kind="lecture" data-id="${l.id}">×</button></div>
+        <div class="form prog">
+          <label><input type="checkbox" disabled ${ds.length ? 'checked' : ''}> Cards generated</label>
+          <label><input type="checkbox" data-change="progress" data-id="${l.id}" data-key="firstPass" ${(l.progress || {}).firstPass ? 'checked' : ''}> First pass</label>
+          <label><input type="checkbox" data-change="progress" data-id="${l.id}" data-key="secondPass" ${(l.progress || {}).secondPass ? 'checked' : ''}> Second pass</label>
+          <label><input type="checkbox" data-change="progress" data-id="${l.id}" data-key="ankiDone" ${(l.progress || {}).ankiDone ? 'checked' : ''}> Anki reviews done</label>
+        </div>
+        ${ds.map((d) => `<div class="row"><span>${esc(d.name)}</span><span class="meta">${d.cards.length} cards · ${esc(d.tier)} · ${d.cards.filter((c) => c.yield === 'low').length} low yield${d.cards.some((c) => !c.yield) ? ' · <strong>some cards untagged (treated as high yield)</strong>' : ''}</span><button class="x" data-act="del" data-kind="deck" data-id="${d.id}">×</button></div>`).join('')}
+        <form data-form="addDeck" data-lecture="${l.id}" class="form">
+          <input type="file" name="file" accept=".html,.htm" required>
+          <select name="tier">
+            <option value="realistic">Realistic MC</option>
+            <option value="easy">Easy MC</option>
+            <option value="hard">Hard MC</option>
+          </select>
+          <button class="ghost">Import deck</button>
+          <button class="ghost" type="button" data-act="copyPrompt" data-kind="lecture" data-id="${l.id}">Copy prompt</button>
+        </form>
+      </div>`;
+    }).join('');
+    return `<section class="glass">
+      <h3><span><span class="dot" style="background:${esc(c.color)}"></span> ${esc(c.name)}</span>
+        <span><button class="ghost" data-act="toggleArchive" data-id="${c.id}">${c.archived ? 'Restore' : 'Archive'}</button> <button class="ghost" data-act="toggleCum" data-id="${c.id}">${c.cumulative ? 'Cumulative final: yes' : 'Cumulative final: no'}</button>
+        <button class="x" data-act="del" data-kind="course" data-id="${c.id}">Delete course</button></span></h3>
+      ${lecBlocks || empty('No lectures yet.')}
+      <form data-form="addLecture" data-course="${c.id}" class="form">
+        <input name="name" placeholder="Lecture name" required>
+        <input name="unit" placeholder="Unit">
+        <input type="date" name="date">
+        <button class="ghost">Add lecture</button>
+      </form>
+    </section>`;
+  }).join('');
+
+  return `
+    <header class="head"><h1>Courses</h1></header>
+    ${syllabusPreviewHTML()}
+    <section class="glass"><h3>Import syllabus</h3>
+      <form data-form="importSyllabus" class="form">
+        <input type="file" name="file" accept=".json,application/json" required>
+        <button class="ghost">Preview import</button>
+        <button class="ghost" type="button" data-act="copyPrompt" data-kind="syllabus">Copy prompt</button>
+      </form>
+      <p class="meta">Attach your syllabus to the prompt, save the JSON the AI returns as a .json file, then import it here. You see a preview before anything changes.</p>
+    </section>
+    <section class="glass"><h3>Add a course</h3>
+      <form data-form="addCourse" class="form">
+        <input name="name" placeholder="Course name" required>
+        <input type="color" name="color" value="#5E8C74">
+        <label><input type="checkbox" name="cumulative"> Cumulative final</label>
+        <button>Add course</button>
+      </form>
+    </section>
+    ${courseBlocksFor(activeCourses()) || empty('Add your first course above.')}
+    ${S.courses.some((c) => c.archived) ? `<details class="glass"><summary><strong>Archived courses</strong> <span class="meta">finished semesters, still readable</span></summary>${courseBlocksFor(S.courses.filter((c) => c.archived))}</details>` : ''}`;
+}
+
+function missedAssignRow(a) {
+  return `<div class="row">
+    <span>${esc(a.title)} <span class="meta">${a.courseId ? esc(courseName(a.courseId)) + ' · ' : ''}was due ${fmtDate(a.due)}</span></span>
+    <button class="ghost" data-act="assignDoneNow" data-id="${a.id}">Done</button>
+    <form data-form="reschedAssign" data-id="${a.id}" class="form">
+      <input type="date" name="due" value="${todayStr()}" required>
+      <button class="ghost">Move to this date</button>
+    </form>
+    <button class="x" data-act="del" data-kind="assign" data-id="${a.id}">Delete</button>
+  </div>`;
+}
+
+function viewAssignments() {
+  const missed = S.assignments.filter((a) => !a.done && a.due < todayStr()).sort(byDue);
+  const missedBlock = missed.length
+    ? `<section class="glass"><h3>Missed <span class="meta">Choose what to do with each. Nothing moves on its own.</span></h3>${missed.map(missedAssignRow).join('')}</section>`
+    : '';
+  const open = S.assignments.filter((a) => !a.done).sort(byDue);
+  const done = S.assignments.filter((a) => a.done);
+  return `
+    <header class="head"><h1>Assignments</h1></header>
+    <section class="glass"><h3>Add an assignment</h3>
+      <form data-form="addAssignment" class="form">
+        <input name="title" placeholder="Title" required>
+        <select name="courseId"><option value="">No course</option>
+          ${activeCourses().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+        </select>
+        <input type="date" name="due" value="${todayStr()}" required>
+        <label><input type="checkbox" name="major"> Major (big exam-level work)</label>
+        <button>Add</button>
+      </form>
+    </section>
+    ${missedBlock}
+    <section class="glass"><h3>Open <span class="meta">${open.length}</span></h3>${open.map(assignRow).join('') || empty('Nothing open.')}</section>
+    <section class="glass"><h3>Done <span class="meta">${done.length}</span></h3>${done.map(assignRow).join('') || empty('Nothing completed yet.')}</section>`;
+}
+
+function viewSelfcare() {
+  const t = todayStr();
+  const days = [...Array(7)].map((_, i) => addDays(t, i - 6));
+  const rows = S.habits.map((h) => `
+    <tr>
+      <td>${esc(h.name)}${h.kind === 'count' ? ` <span class="meta">(${h.goal} ${esc(h.unit || '')})</span>` : ''}</td>
+      ${days.map((d) => `<td>${habitCell(h, d)}</td>`).join('')}
+      <td><strong>${streakFor(h)}</strong></td>
+      <td><button class="x" data-act="del" data-kind="habit" data-id="${h.id}">×</button></td>
+    </tr>`).join('');
+  return `
+    <header class="head"><h1>Self-care</h1><div class="date">Last 7 days · rest days don't break streaks</div></header>
+    <section class="glass"><div class="tablewrap">
+      <table class="habits">
+        <thead><tr><th>Habit</th>${days.map((d) => `<th>${parseYmd(d).toLocaleDateString(undefined, { weekday: 'short' })}</th>`).join('')}<th>Streak</th><th></th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="10">${empty('No habits yet.')}</td></tr>`}</tbody>
+      </table>
+    </div></section>
+    <section class="glass"><h3>Add a habit</h3>
+      <form data-form="addHabit" class="form">
+        <input name="name" placeholder="e.g. Journal" required>
+        <select name="kind"><option value="check">Checkbox</option><option value="count">Number with goal</option></select>
+        <input type="number" name="goal" min="1" placeholder="Goal">
+        <input name="unit" placeholder="Unit (e.g. min)">
+        <button>Add habit</button>
+      </form>
+    </section>`;
+}
+
+function viewSettings() {
+  const last = S.lastBackup ? new Date(S.lastBackup).toLocaleString() : 'No backup yet';
+  return `
+    <header class="head"><h1>Settings</h1></header>
+    <section class="glass"><h3>Habits</h3>
+      <form data-form="settings" class="form">
+        <label>Rest days allowed per week <input type="number" name="rest" min="0" max="7" value="${S.settings.restDaysPerWeek}" style="width:80px"></label>
+        <button>Save</button>
+      </form>
+    </section>
+    <section class="glass"><h3>Study blocks</h3>
+      <form data-form="blocks" class="form">
+        <label>First block at <input type="time" name="start" value="${S.settings.blockStart}" required></label>
+        <label>Seconds per first-pass card <input type="number" name="secNew" min="5" max="300" step="5" value="${S.settings.secNew}" style="width:90px"></label>
+        <label>Seconds per review card <input type="number" name="secReview" min="5" max="300" step="5" value="${S.settings.secReview}" style="width:90px"></label>
+        <label>Least per day <input type="number" name="min" min="0" max="600" step="15" value="${S.settings.blockMinMinutes}" style="width:90px"> min</label>
+        <label>Most on a weekday <input type="number" name="max" min="45" max="600" step="15" value="${S.settings.blockMaxMinutes}" style="width:90px"> min</label>
+        <label>Most on a weekend day <input type="number" name="maxWeekend" min="45" max="600" step="15" value="${S.settings.blockMaxWeekendMinutes}" style="width:90px"> min</label>
+        <button>Save</button>
+      </form>
+      <p class="meta">Each day's study time comes from its scheduled cards, within these limits. Blocks are 45 minutes with a 15-minute break.</p>
+    </section>
+    <section class="glass"><h3>Semester</h3>
+      <form data-form="semester" class="form">
+        <label>Starts <input type="date" name="start" value="${S.settings.semesterStart}" required></label>
+        <label>Ends <input type="date" name="end" value="${S.settings.semesterEnd}" required></label>
+        <button>Save</button>
+      </form>
+      <p class="meta">Used by the Full semester option on the Week view.</p>
+    </section>
+    <section class="glass"><h3>Study scheduling</h3>
+      <form data-form="scheduling" class="form">
+        <label>Target recall <input type="number" name="retention" min="80" max="97" step="1" value="${Math.round(S.settings.retention * 100)}" style="width:80px">%</label>
+        <label>Max gap, unit courses <input type="number" name="maxGapUnit" min="7" max="365" value="${S.settings.maxGapUnit}" style="width:80px"> days</label>
+        <label>Max gap, cumulative courses <input type="number" name="maxGapCumulative" min="7" max="365" value="${S.settings.maxGapCumulative}" style="width:80px"> days</label>
+        <label>Max gap after exam, high yield <input type="number" name="maxGapMaintenance" min="7" max="365" value="${S.settings.maxGapMaintenance}" style="width:80px"> days</label>
+        <label><input type="checkbox" name="learningSteps" ${S.settings.learningSteps ? 'checked' : ''}> Short steps for new cards</label>
+        <label>Daily limit, new and review cards together <input type="number" name="dailyLimit" min="20" max="2000" value="${S.settings.dailyLimit}" style="width:90px"> cards</label>
+        <label>Overdue warning, yellow at <input type="number" name="overdueYellow" min="1" value="${S.settings.overdueYellow}" style="width:90px"> cards</label>
+        <label>red at <input type="number" name="overdueRed" min="1" value="${S.settings.overdueRed}" style="width:90px"> cards</label>
+        <button>Save</button>
+      </form>
+      <p class="meta">Higher target recall means shorter gaps and more reviews. Lower means longer gaps and more forgetting risk.</p>
+    </section>
+    <section class="glass"><h3>Backup</h3>
+      <p class="meta">Last backup: ${esc(last)}</p>
+      <div class="form">
+        <button class="ghost" data-act="export">Export backup file</button>
+        <button class="ghost" data-act="pickFolder">Choose auto-backup folder</button>
+      </div>
+      <p class="meta">Auto-backup folder: ${esc(S.backupDirName || 'not set')} (Chrome or Edge only)</p>
+      <form data-form="import" class="form">
+        <input type="file" name="file" accept=".json" required>
+        <select name="mode"><option value="replace">Replace all data</option><option value="merge">Merge in</option></select>
+        <button>Import backup</button>
+      </form>
+    </section>
+    <section class="glass"><h3>Danger zone</h3>
+      <button class="danger" data-act="wipe">Erase all data</button>
+    </section>`;
+}
+
+const VIEWS = { today: viewTodayScreen, week: viewWeek, study: viewStudy, exams: viewExams, courses: viewCourses, assignments: viewAssignments, selfcare: viewSelfcare, home: viewHome, dashboard: viewDashboard, settings: viewSettings };
+
+// ---------- rendering and saving ----------
+function renderNav() {
+  $('#nav').innerHTML = NAV.map(([group, items]) =>
+    `<div class="grp">${group}</div>` +
+    items.map(([key, label]) => `<button class="nav ${VIEW === key ? 'on' : ''}" data-act="nav" data-view="${key}"><span class="ic"></span>${label}</button>`).join('')
+  ).join('');
+}
+
+function render() {
+  if (S) recoveryAutoOff();
+  renderNav();
+  $('#main').innerHTML = bannerHTML() + VIEWS[VIEW]();
+}
+
+async function commit() {
+  S.updatedAt = Date.now();
+  await saveState(S);
+  scheduleAutoBackup();
+  render();
+}
+
+function scheduleAutoBackup() {
+  clearTimeout(backupTimer);
+  backupTimer = setTimeout(autoBackup, 1500);
+}
+
+// Backup folder status shown as a banner: none chosen, or chosen but needs reconnecting after a browser restart.
+let BACKUP_STATE = { name: null, perm: null };
+
+async function refreshBackupState() {
+  const dir = await getBackupDir();
+  if (!dir) { BACKUP_STATE = { name: null, perm: null }; return; }
+  let perm = 'prompt';
+  try { perm = await dir.queryPermission({ mode: 'readwrite' }); } catch (e) { /* ignore */ }
+  BACKUP_STATE = { name: dir.name, perm };
+}
+
+async function autoBackup() {
+  try {
+    const dir = await getBackupDir();
+    if (!dir) return;
+    const ok = await writeBackupToDir(dir, backupJSON(S), BACKUP_FILE);
+    if (ok) {
+      S.lastBackup = new Date().toISOString();
+      await saveState(S);
+    }
+    await refreshBackupState();
+  } catch (e) {
+    console.warn('Auto-backup skipped:', e);
+    await refreshBackupState();
+  }
+}
+
+// Returns the backup folder, asking for one if none is set. Returns null if you cancel.
+async function ensureFolder() {
+  try {
+    const dir = await getBackupDir();
+    if (dir) {
+      if ((await dir.queryPermission({ mode: 'readwrite' })) === 'granted') return dir;
+      if ((await dir.requestPermission({ mode: 'readwrite' })) === 'granted') return dir;
+    }
+    const chosen = await chooseBackupDir();
+    S.backupDirName = chosen.name;
+    await refreshBackupState();
+    return chosen;
+  } catch (e) {
+    if (e && e.name === 'AbortError') return null;
+    alert('Backups need Chrome or Edge, which can save to a folder. ' + (e.message || ''));
+    return null;
+  }
+}
+
+async function exportBackup() {
+  const dir = await ensureFolder();
+  if (!dir) return;
+  const ok = await writeBackupToDir(dir, backupJSON(S), BACKUP_FILE);
+  if (!ok) { alert('The backup folder needs permission. Click Reconnect on the banner.'); return; }
+  S.lastBackup = new Date().toISOString();
+  await commit();
+}
+
+function bannerHTML() {
+  if (!BACKUP_STATE.name) {
+    return `<div class="banner">No backup folder yet. Choose one so your data is saved automatically. <button data-act="pickFolder">Choose folder</button></div>`;
+  }
+  if (BACKUP_STATE.perm !== 'granted') {
+    return `<div class="banner">Your backup folder "${esc(BACKUP_STATE.name)}" needs reconnecting so backups can save. <button data-act="reconnectFolder">Reconnect</button></div>`;
+  }
+  return '';
+}
+
+// ---------- actions ----------
+async function deleteItem(kind, id) {
+  if (!confirm('Delete this? This cannot be undone.')) return;
+  if (kind === 'course') {
+    const lecIds = S.lectures.filter((l) => l.courseId === id).map((l) => l.id);
+    S.decks = S.decks.filter((d) => !lecIds.includes(d.lectureId));
+    S.lectures = S.lectures.filter((l) => !lecIds.includes(l.id));
+    S.courses = S.courses.filter((c) => c.id !== id);
+    S.assignments.forEach((a) => { if (a.courseId === id) a.courseId = ''; });
+    S.exams = S.exams.filter((x) => x.courseId !== id);
+  } else if (kind === 'exam') {
+    S.exams = S.exams.filter((x) => x.id !== id);
+    S.decks.forEach((d) => { if (d.examId === id) d.examId = ''; });
+  } else if (kind === 'lecture') {
+    S.decks = S.decks.filter((d) => d.lectureId !== id);
+    S.lectures = S.lectures.filter((l) => l.id !== id);
+  } else if (kind === 'deck') {
+    S.decks = S.decks.filter((d) => d.id !== id);
+    if (SESSION && SESSION.queue.some((r) => r.deckId === id)) SESSION = null;
+  } else {
+    const key = { assign: 'assignments', event: 'events', habit: 'habits', chore: 'chores', meal: 'meals' }[kind];
+    S[key] = S[key].filter((x) => x.id !== id);
+  }
+  await commit();
+}
+
+function readFileText(input) {
+  const file = input.files[0];
+  return file ? file.text().then((text) => ({ file, text })) : Promise.resolve(null);
+}
+
+
+function mergeStates(a, b) {
+  const addMissing = (x, y) => {
+    const ids = new Set(x.map((i) => i.id));
+    return [...x, ...y.filter((i) => !ids.has(i.id))];
+  };
+  return {
+    ...a,
+    courses: addMissing(a.courses, b.courses),
+    lectures: addMissing(a.lectures, b.lectures),
+    decks: addMissing(a.decks, b.decks),
+    assignments: addMissing(a.assignments, b.assignments),
+    events: addMissing(a.events, b.events),
+    habits: addMissing(a.habits, b.habits),
+    habitLog: { ...b.habitLog, ...a.habitLog }
+  };
+}
+
+async function importBackup(form) {
+  const got = await readFileText(form.file);
+  if (!got) return;
+  let incoming;
+  try { incoming = parseBackup(got.text); } catch (e) { alert(e.message); return; }
+  const replace = form.mode.value === 'replace';
+  if (!confirm(replace ? 'Replace ALL current data with this backup?' : 'Merge this backup into your current data?')) return;
+  // Safety copy of what's there now, so you can undo. It overwrites one file, and the restore only goes ahead if it saved.
+  const dir = await ensureFolder();
+  if (!dir) return;
+  const saved = await writeBackupToDir(dir, backupJSON(S), BEFORE_RESTORE_FILE);
+  if (!saved) { alert('Could not save the before-restore copy, so the restore was cancelled.'); return; }
+  S = replace ? incoming : mergeStates(S, incoming);
+  await commit();
+}
+
+// ---------- event wiring ----------
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  try {
+    if (act.startsWith('study')) { await studyAct(act, el); }
+    else if (act === 'detachDeck') { await examAct(act, el); }
+    else if (act === 'toggleFocus') { OVERWHELMED = !OVERWHELMED; render(); }
+    else if (act === 'copyPrompt') { await copyPrompt(el.dataset.kind, el.dataset.id); }
+    else if (act === 'cancelSyllabus') { PENDING_SYLLABUS = null; render(); }
+    else if (act === 'starterChores') { addStarterChores(); await commit(); return; }
+    else if (act === 'choreMiss') { answerMissedChore(el); await commit(); return; }
+    else if (act === 'paceSetLimit') { S.settings.dailyLimit = Math.min(2000, Math.max(20, Number(el.dataset.limit) || 400)); await commit(); return; }
+    else if (act === 'exportGuide') { await exportGuide(); return; }
+    else if (act === 'assignDoneNow') { const a = S.assignments.find((x) => x.id === el.dataset.id); if (a) a.done = true; await commit(); return; }
+    else if (act === 'hideBlock') { hideBlock(el.dataset.id); await commit(); return; }
+    else if (act === 'timeKeep') { keepTimePlan(); await commit(); return; }
+    else if (act === 'recoveryOn') { S.settings.recovery = true; await commit(); return; }
+    else if (act === 'recoveryOff') { S.settings.recovery = false; await commit(); return; }
+    else if (act === 'heavyDismiss') { S.settings.heavyPromptDate = todayStr(); await commit(); return; }
+    else if (act === 'prepReject') { rejectPrep(el.dataset.id); await commit(); return; }
+    else if (act === 'prepAnkiAll') { prepAnkiAll(el.dataset.accept === '1'); await commit(); return; }
+    else if (act === 'nav') { VIEW = el.dataset.view; render(); }
+    else if (act === 'delFilter') { S.filters = (S.filters || []).filter((x) => x.id !== el.dataset.id); await commit(); return; }
+    else if (act === 'removeTag') { removeTag(el.dataset.tag); await commit(); return; }
+    else if (act === 'toggleArchive') { const c = S.courses.find((x) => x.id === el.dataset.id); if (c) c.archived = !c.archived; await commit(); return; }
+    else if (act === 'toggleCum') {
+      const c = S.courses.find((x) => x.id === el.dataset.id);
+      if (c) { c.cumulative = !c.cumulative; await commit(); }
+    }
+    else if (act === 'del') await deleteItem(el.dataset.kind, el.dataset.id);
+    else if (act === 'weekPrev') { WEEK_START = addDays(WEEK_START, -7); render(); }
+    else if (act === 'weekNext') { WEEK_START = addDays(WEEK_START, 7); render(); }
+    else if (act === 'weekToday') { WEEK_START = weekStart(todayStr()); render(); }
+    else if (act === 'export') { await exportBackup(); }
+    else if (act === 'pickFolder') {
+      const dir = await ensureFolder();
+      if (dir) { S.backupDirName = dir.name; await commit(); await autoBackup(); }
+    }
+    else if (act === 'reconnectFolder') {
+      await ensureFolder();
+      await refreshBackupState();
+      render();
+    }
+    else if (act === 'wipe') {
+      if (!confirm('Erase ALL data, including decks, events and habits? Export a backup first.')) return;
+      S = defaultState();
+      await commit();
+    }
+  } catch (err) {
+    alert('Something went wrong: ' + err.message);
+  }
+});
+
+document.addEventListener('submit', async (e) => {
+  const f = e.target;
+  if (!f.dataset.form) return;
+  e.preventDefault();
+  const v = (name) => f.elements[name]?.value?.trim() ?? '';
+  try {
+    switch (f.dataset.form) {
+      case 'addCourse':
+        S.courses.push({ id: uid('c_'), name: v('name'), color: v('color') || '#5E8C74', cumulative: !!f.elements.cumulative?.checked });
+        break;
+      case 'addLecture':
+        S.lectures.push({ id: uid('l_'), courseId: f.dataset.course, name: v('name'), unit: v('unit'), date: v('date') });
+        break;
+      case 'addDeck':
+        await importLectureDeck(f);
+        return;
+      case 'importExamDeck':
+        await importExamDeck(f);
+        return;
+      case 'reschedAssign': {
+        const a = S.assignments.find((x) => x.id === f.dataset.id);
+        const d = v('due');
+        if (!a || !validDate(d)) { alert('Pick a valid date.'); return; }
+        a.due = d;
+        break;
+      }
+      case 'blocks': {
+        const start = v('start');
+        if (!/^\d{2}:\d{2}$/.test(start)) { alert('Pick a start time.'); return; }
+        S.settings.blockStart = start;
+        S.settings.secNew = Math.min(300, Math.max(5, Number(v('secNew')) || 45));
+        S.settings.secReview = Math.min(300, Math.max(5, Number(v('secReview')) || 30));
+        S.settings.blockMinMinutes = Math.max(0, Number(v('min')) || 0);
+        S.settings.blockMaxMinutes = Math.max(S.settings.blockMinMinutes, Number(v('max')) || 120);
+        S.settings.blockMaxWeekendMinutes = Math.max(S.settings.blockMinMinutes, Number(v('maxWeekend')) || 240);
+        break;
+      }
+      case 'semester': {
+        const a = v('start');
+        const b = v('end');
+        if (!validDate(a) || !validDate(b) || b < a) { alert('Pick a start date and an end date on or after it.'); return; }
+        S.settings.semesterStart = a;
+        S.settings.semesterEnd = b;
+        break;
+      }
+      case 'timePlan':
+        acceptTimePlan();
+        break;
+      case 'addFilter':
+        S.filters = [...(S.filters || []), filterFromForm(f)];
+        break;
+      case 'renameTag':
+        renameTag(f.dataset.from, v('to'));
+        break;
+      case 'tempLimit':
+        setTempLimit(f);
+        break;
+      case 'prepAccept':
+        acceptPrep(f.dataset.id, v('date'));
+        break;
+      case 'addChore':
+        if (!addChore(f)) return;
+        break;
+      case 'editChore':
+        if (!editChore(f)) return;
+        break;
+      case 'addMeal':
+        if (!addMealFromForm(f)) return;
+        break;
+      case 'importMeals':
+        await importMeals(f);
+        return;
+      case 'importSyllabus':
+        await importSyllabus(f);
+        return;
+      case 'applySyllabus':
+        await applySyllabus(f);
+        return;
+      case 'addExam':
+        await examSubmit(f);
+        return;
+      case 'addAssignment':
+        S.assignments.push({
+          id: uid('a_'),
+          title: v('title'),
+          courseId: v('courseId'),
+          due: v('due'),
+          done: false,
+          major: !!f.elements.major?.checked
+        });
+        break;
+      case 'addEvent':
+        S.events.push({ id: uid('e_'), title: v('title'), date: v('date'), start: v('start'), end: v('end'), type: v('type') || 'personal', courseId: v('courseId') });
+        break;
+      case 'addHabit':
+        S.habits.push({
+          id: uid('h_'),
+          name: v('name'),
+          kind: v('kind') || 'check',
+          goal: Number(v('goal')) || undefined,
+          unit: v('unit') || undefined
+        });
+        break;
+      case 'settings':
+        S.settings.restDaysPerWeek = Math.max(0, Number(v('rest')) || 0);
+        break;
+      case 'scheduling':
+        S.settings.retention = Math.min(0.97, Math.max(0.8, (Number(v('retention')) || 90) / 100));
+        S.settings.maxGapUnit = Math.min(365, Math.max(7, Number(v('maxGapUnit')) || 21));
+        S.settings.maxGapCumulative = Math.min(365, Math.max(7, Number(v('maxGapCumulative')) || 120));
+        S.settings.maxGapMaintenance = Math.min(365, Math.max(7, Number(v('maxGapMaintenance')) || 105));
+        S.settings.learningSteps = !!f.elements.learningSteps?.checked;
+        S.settings.dailyLimit = Math.min(2000, Math.max(20, Number(v('dailyLimit')) || 400));
+        S.settings.overdueYellow = Math.max(1, Number(v('overdueYellow')) || 200);
+        S.settings.overdueRed = Math.max(S.settings.overdueYellow, Number(v('overdueRed')) || 400);
+        break;
+      case 'import':
+        await importBackup(f);
+        return;
+      default:
+        return;
+    }
+    f.reset();
+    await commit();
+  } catch (err) {
+    alert('Something went wrong: ' + err.message);
+  }
+});
+
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  const kind = t.dataset.change;
+  if (!kind) return;
+  if (kind.startsWith('study')) { studyChange(t); return; }
+  if (['examField', 'examDeck', 'deckField', 'examCov', 'examLec'].includes(kind)) { await examChange(t); return; }
+  if (kind === 'progress') {
+    const l = S.lectures.find((x) => x.id === t.dataset.id);
+    if (l) { l.progress = { ...(l.progress || {}), [t.dataset.key]: t.checked }; }
+  }
+  else if (kind === 'habit') setHabit(t.dataset.hid, t.dataset.date, t.checked);
+  else if (kind === 'habitNum') setHabit(t.dataset.hid, t.dataset.date, Number(t.value) || 0);
+  else if (kind === 'weekRange') { WEEK_RANGE = t.value; }
+  else if (kind === 'choreDone') { setChoreDone(t.dataset.id, t.dataset.date, t.checked); }
+  else if (kind === 'assignDone') {
+    const a = S.assignments.find((x) => x.id === t.dataset.id);
+    if (a) a.done = t.checked;
+  }
+  await commit();
+});
+
+// Drag events between days in Week view.
+document.addEventListener('dragstart', (e) => {
+  const el = e.target.closest('[data-drag]');
+  if (el) e.dataTransfer.setData('text/plain', el.dataset.drag);
+});
+document.addEventListener('dragover', (e) => {
+  const col = e.target.closest('[data-drop]');
+  if (col) { e.preventDefault(); col.classList.add('drop-target'); }
+});
+document.addEventListener('dragleave', (e) => {
+  const col = e.target.closest('[data-drop]');
+  if (col) col.classList.remove('drop-target');
+});
+document.addEventListener('drop', async (e) => {
+  const col = e.target.closest('[data-drop]');
+  if (!col) return;
+  e.preventDefault();
+  col.classList.remove('drop-target');
+  const raw = e.dataTransfer.getData('text/plain');
+  if (raw.startsWith('tb:')) {
+    moveBlock(raw.slice(3), col.dataset.drop);
+    await commit();
+    return;
+  }
+  if (raw.startsWith('chore:')) {
+    const [, id, from] = raw.split(':');
+    moveChoreOccurrence(id, from, col.dataset.drop);
+    await commit();
+    return;
+  }
+  const ev = S.events.find((x) => x.id === raw);
+  if (ev) { ev.date = col.dataset.drop; await commit(); }
+});
+
+// ---------- start ----------
+async function init() {
+  if (!window.indexedDB) {
+    alert('This browser cannot save data. Please open the app in Chrome or Edge.');
+    return;
+  }
+  WEEK_START = weekStart(todayStr());
+  S = await loadState();
+  VIEW = 'today';
+  await refreshBackupState();
+  render();
+}
+init();
+
+</script>
+</body>
+</html>
